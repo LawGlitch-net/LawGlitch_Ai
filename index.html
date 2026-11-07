@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alfie by GlitchLabs — Local-First Browser Automation Assistant</title>
+  <meta name="description"
+    content="Alfie is a local-first browser extension by GlitchLabs for Chrome, Firefox, and Edge that turns plain-language tasks into visible, step-by-step browser actions.">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://[CANONICAL DOMAIN]/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://[CANONICAL DOMAIN]/">
+  <meta property="og:title" content="Alfie by GlitchLabs — Local-First Browser Automation Assistant">
+  <meta property="og:description"
+    content="Alfie is a local-first browser assistant by GlitchLabs that turns plain language into visible, step-by-step actions with on-device AI.">
+  <meta property="og:image" content="./assets/images/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alfie by GlitchLabs — Local-First Browser Automation Assistant">
+  <meta name="twitter:description" content="Alfie is a local-first browser assistant by GlitchLabs with on-device AI.">
+  <meta name="twitter:image" content="./assets/images/og-image.png">
+
+  <!-- Theme & Favicon (Relative paths for seamless Live Server & subfolder support) -->
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" type="image/svg+xml" href="./favicon.png">
+
+  <!-- Design System Stylesheet (Relative path) -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+  <!-- Ambient background glow layers -->
+  <div class="site-bg-glow" aria-hidden="true"></div>
+  <div class="site-bg-grid" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header Navigation -->
+    <header class="site-header" role="banner">
+      <div class="container nav-container">
+        <a href="./" class="brand-link" aria-label="GlitchLabs Home — Alfie">
+          <!-- GlitchLabs Logo -->
+          <img src="./assets/images/lawglitch-logo.svg" alt="GlitchLabs Logo" class="brand-logo-img" width="34"
+            height="34" style="box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);">
+          <div style="display:flex; flex-direction:column; line-height:1.1;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="brand-name" style="font-size:1.15rem;">GlitchLabs</span>
+            </div>
+            <span
+              style="font-size:0.65rem; color:#06b6d4; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">Browser
+              Automation</span>
+          </div>
+        </a>
+
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
+          aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <nav id="primary-nav" class="nav-links" role="navigation" aria-label="Primary navigation">
+          <a href="#demo">Interactive Demo</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#schema">Tool Schema</a>
+          <a href="#browsers">Install Extension</a>
+          <a href="./legal/">Legal &amp; Privacy</a>
+          <a href="#browsers" class="nav-cta-btn">Get Extension</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" role="main">
+      <!-- Hero Section -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <!-- Cinematic 3D Hero Backdrop -->
+        <div id="three-hero-mount" class="three-canvas-layer" aria-hidden="true"></div>
+        <div class="container" style="position:relative; z-index:2;">
+          <div class="hero-header-center">
+            <div class="hero-eyebrow-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>GlitchLabs &middot; Local-First Intelligence</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              The web, on your terms.<br>
+              <span class="gradient-text">Visible. Step-by-step. On-device.</span>
+            </h1>
+
+            <p class="hero-lead">
+              <strong>Alfie</strong> is a local-first browser extension by <strong>GlitchLabs</strong>. It translates
+              plain-language instructions into grounded, step-by-step browser actions using an on-device <strong>35.3 MB
+                Cactus-Needle model</strong>—no API keys, zero prompt telemetry, and user approval before every
+              sensitive action.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#browsers" class="btn btn-primary">
+                Install for Your Browser
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="8 17 12 21 16 17"></polyline>
+                  <line x1="12" y1="12" x2="12" y2="21"></line>
+                  <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path>
+                </svg>
+              </a>
+              <a href="#demo" class="btn btn-secondary">Try Interactive Demo</a>
+            </div>
+
+            <div class="hero-specs-row">
+              <span class="telemetry-chip">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Cactus-Needle (35.3 MB WASM)
+              </span>
+              <span class="telemetry-chip cyan">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="22" y1="12" x2="18" y2="12"></line>
+                  <line x1="6" y1="12" x2="2" y2="12"></line>
+                  <line x1="12" y1="6" x2="12" y2="2"></line>
+                  <line x1="12" y1="22" x2="12" y2="18"></line>
+                </svg>
+                BM25 Element Finder
+              </span>
+              <span class="telemetry-chip emerald">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                Ask First Safety Gate
+              </span>
+              <span class="telemetry-chip">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                Chrome &middot; Firefox &middot; Edge
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Showcase: Live Browser Session with Alfie Floating Assistant -->
+          <div id="demo" class="showcase-viewport-container" aria-label="Interactive Alfie Extension Demonstration">
+            <!-- Browser Top Window Bar -->
+            <div class="browser-chrome-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot close"></span>
+                <span class="window-dot min"></span>
+                <span class="window-dot max"></span>
+              </div>
+
+              <div class="browser-address-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>https://docs.cloudservice.internal/pricing-plans</span>
+              </div>
+
+              <div class="browser-actions">
+                <button type="button" id="demo-toggle-map" class="btn btn-secondary"
+                  style="padding: 3px 8px; font-size: 0.725rem;" title="Toggle DOM Shortcut Chips">
+                  Alt+Shift+M (Map)
+                </button>
+                <div class="extension-action-icon" title="Alfie by GlitchLabs Active">
+                  <img src="./assets/images/alfie-logo.svg" alt="Alfie" width="18" height="18">
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage: Web Page on Left, Alfie Floating Assistant on Right -->
+            <div class="showcase-stage">
+
+              <!-- Left: Target Web Page with Live Mapped Elements -->
+              <div class="mock-webpage-surface">
+                <div class="mock-page-nav">
+                  <div class="mock-logo">
+                    <span class="map-chip">1: N</span>
+                    <span>CloudService Platform</span>
+                  </div>
+                  <div class="mock-links">
+                    <span><span class="map-chip">2: D</span>Docs</span>
+                    <span style="color:#ffffff;"><span class="map-chip">3: P</span>Pricing</span>
+                    <span><span class="map-chip">4: S</span>Support</span>
+                  </div>
+                </div>
+
+                <div class="mock-hero-text">
+                  <h3>Enterprise API Pricing &amp; Compliance</h3>
+                  <p>Choose the tier designed for local data residency and verifiable zero-retention workloads.</p>
+                </div>
+
+                <div class="mock-interactive-bar">
+                  <div class="mock-search-box highlighted-target">
+                    <span class="map-chip">5: Q</span>
+                    <span style="color:#f1f5f9; font-weight:500;">Search compliance policies...</span>
+                  </div>
+                  <button type="button" class="mock-btn">
+                    <span class="map-chip">6: B</span>
+                    Search
+                  </button>
+                </div>
+
+                <!-- Mock Data Table Target -->
+                <div class="mock-data-table">
+                  <div class="mock-table-row" style="font-weight:600; color:#cbd5e1;">
+                    <span>Tier Plan</span>
+                    <span>Local Residency</span>
+                    <span>Rate / mo</span>
+                  </div>
+                  <div class="mock-table-row">
+                    <span>Developer Tier</span>
+                    <span style="color:#10b981;">✓ Dedicated</span>
+                    <span>$49/mo</span>
+                  </div>
+                  <div class="mock-table-row">
+                    <span>Enterprise Private</span>
+                    <span style="color:#10b981;">✓ On-Premise Airgap</span>
+                    <span>Custom</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Simulated Alfie Glassmorphic Floating Panel -->
+              <aside class="alfie-assistant-panel-sim" aria-label="Simulated Alfie Floating Assistant">
+                <!-- Panel Header -->
+                <div class="panel-sim-header">
+                  <div class="panel-brand-box">
+                    <img src="./assets/images/alfie-logo.svg" alt="" class="panel-logo" width="24" height="24">
+                    <span class="panel-title">Alfie</span>
+                    <span class="panel-badge running">Running</span>
+                  </div>
+                  <div class="panel-sim-meta">
+                    <span id="demo-mode-tag" class="mode-tag"
+                      style="background:rgba(245,158,11,0.2); color:#fbbf24; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:600;">Ask
+                      first</span>
+                    <span class="step-timer-badge">0.4s</span>
+                  </div>
+                </div>
+
+                <!-- Chat Feed & Step Execution Cards -->
+                <div class="panel-sim-feed">
+                  <!-- User Message -->
+                  <div class="chat-bubble-user">
+                    Find Enterprise Local Residency rate and click Search button
+                  </div>
+
+                  <!-- Step 1 Card -->
+                  <div class="execution-step-card">
+                    <div class="step-header-row">
+                      <span class="step-tool-name">page_map()</span>
+                      <span class="step-state-tag done">18 controls &middot; 14ms</span>
+                    </div>
+                    <div class="step-desc">Indexed interactive DOM controls across current viewport. Shortlisted top 30
+                      candidates with BM25.</div>
+                  </div>
+
+                  <!-- Step 2 Card -->
+                  <div class="execution-step-card">
+                    <div class="step-header-row">
+                      <span class="step-tool-name">type("privacy compliance", #search)</span>
+                      <span class="step-state-tag done">Verified &middot; 38ms</span>
+                    </div>
+                    <div class="step-desc">Target matched to Search input box [5: Q]. Text entered without modifying
+                      sensitive fields.</div>
+                  </div>
+
+                  <!-- Step 3 Card (Active Waiting for User in Ask First mode) -->
+                  <div class="execution-step-card active-step">
+                    <div class="step-header-row">
+                      <span class="step-tool-name">click("Search button [6: B]")</span>
+                      <span id="demo-step3-state" class="step-state-tag wait">Waiting approval</span>
+                    </div>
+                    <div class="step-desc">Model planned form submission action. Standard safety mode requires user
+                      authorization before click.</div>
+
+                    <!-- Approval Action Gate -->
+                    <div id="demo-approval-box" class="approval-action-box">
+                      <span style="font-size:0.775rem; color:#f59e0b; font-weight:600;">Confirm sensitive action?</span>
+                      <button type="button" id="demo-approve-btn" class="approval-btn">Approve Step</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel Composer & Quick Skills -->
+                <div class="panel-sim-composer">
+                  <div class="skills-pill-row">
+                    <span class="skill-pill demo-skill-pill" data-cmd="/extract-table">/extract-table</span>
+                    <span class="skill-pill demo-skill-pill" data-cmd="/search-docs">/search-docs</span>
+                    <span class="skill-pill demo-skill-pill" data-cmd="/summarize-page">/summarize-page</span>
+                  </div>
+
+                  <div class="composer-input-row">
+                    <div id="demo-composer-text" class="composer-input-mock">Type instruction or choose /skill...</div>
+                    <button type="button" class="composer-send-btn" aria-label="Send Task">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Demo Bottom Control Bar -->
+            <div
+              style="background:#090d16; padding:12px 20px; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.825rem; color:var(--text-muted);">
+              <div>
+                <strong style="color:#ffffff;">Interactive Demo Controls:</strong> Click skill pills to swap tasks, or
+                toggle execution modes:
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="button" id="demo-mode-toggle" class="btn btn-secondary"
+                  style="padding:4px 10px; font-size:0.775rem;">
+                  Toggle Mode (Ask First / Full Auto)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Architecture Deep Dive -->
+      <section id="architecture" class="section-block" aria-labelledby="arch-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <span class="section-eyebrow">Engineering Foundation</span>
+            <h2 id="arch-heading" class="section-title">Built for local execution. Not cloud telemetry.</h2>
+            <p class="section-desc">
+              Unlike cloud-hosted AI copilot extensions that stream entire web pages and personal cookies to third-party
+              endpoints, Alfie executes locally in the browser with deterministic tool validation.
+            </p>
+          </div>
+
+          <div class="tech-grid-2x2">
+            <!-- Card 1: Local Model -->
+            <article class="tech-card">
+              <div class="tech-card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </div>
+              <h3>Alfie Local Model (Cactus-Needle)</h3>
+              <p>
+                Local inference uses the <code>cactus-needle</code> browser/WASM runtime. The pinned 35.3 MB model is
+                downloaded on first use and cached permanently by the browser. Model execution occurs strictly inside
+                the extension runtime without server-side prompt routing.
+              </p>
+              <ul class="tech-specs-list">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Zero API keys, token metering, or cloud subscriptions</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Constrained tool calls: cannot run arbitrary JavaScript</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> One loaded session reused for instant step planning</li>
+              </ul>
+            </article>
+
+            <!-- Card 2: Element Finder & BM25 -->
+            <article class="tech-card">
+              <div class="tech-card-icon cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3>DOM Page Map &amp; BM25 Targeting</h3>
+              <p>
+                Alfie content scripts inspect the active document’s accessible tree, ranking up to 30 visible
+                interactive controls using BM25. Controls covered by page modals or overlays are excluded by multi-point
+                hit-testing before interaction.
+              </p>
+              <ul class="tech-specs-list">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Dynamic keyboard index chips via <code>Alt+Shift+M</code></li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Full support for open Shadow DOM and accessible ARIA roles</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Refreshes map state live before validating target execution</li>
+              </ul>
+            </article>
+
+            <!-- Card 3: Safety Modes -->
+            <article class="tech-card">
+              <div class="tech-card-icon amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>Execution Safety Modes</h3>
+              <p>
+                Alfie enforces strict safety boundaries. In <strong>Ask first (Standard)</strong> mode, every sensitive
+                action (clicking, typing, form submission, navigation) pauses for affirmative user approval. Ambiguous
+                targets prompt clarification rather than guessing.
+              </p>
+              <ul class="tech-specs-list">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> <strong>Ask first</strong>: Approval gates protect against unintended actions</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> <strong>Full auto</strong>: Continuous execution with visible emergency stop</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Element matching abstains when candidate scores are tied</li>
+              </ul>
+            </article>
+
+            <!-- Card 4: Voice Input -->
+            <article class="tech-card">
+              <div class="tech-card-icon emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+              </div>
+              <h3>Speech Input: On-Device Moonshine</h3>
+              <p>
+                Voice recognition operates in Alfie’s offscreen extension document rather than inside visited web pages.
+                Users can choose between standard Browser-Native recognition or completely local <strong>Moonshine
+                  Tiny</strong> via ONNX Runtime Web.
+              </p>
+              <ul class="tech-specs-list">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> <code>Alt+Shift+S</code> opens chat and toggles speech recording</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> 5-second chunked local transcription with silence detection</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg> Review multiline text drafts before pressing Send</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tool Schema Specification -->
+      <section id="schema" class="section-block" style="background:rgba(9,13,22,0.6);" aria-labelledby="schema-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <span class="section-eyebrow">Constrained Tool Schema</span>
+            <h2 id="schema-heading" class="section-title">Explicit tool schema. Validated on every call.</h2>
+            <p class="section-desc">
+              Alfie's local model is restricted to a small, deterministic set of browser tools. Every tool invocation
+              includes task ID, step ID, argument validation, cancellation timeout, and execution receipts.
+            </p>
+          </div>
+
+          <div class="schema-table-container">
+            <table class="schema-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width:25%;">Tool Signature</th>
+                  <th scope="col">Execution Purpose &amp; Safety Boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>page_map()</code></td>
+                  <td>Scans accessible DOM elements, ranks interactive controls, and returns temporary index mappings.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>click(target)</code></td>
+                  <td>Validates target index or description against live DOM; verifies visibility before click
+                    interaction.</td>
+                </tr>
+                <tr>
+                  <td><code>type(text, target?)</code></td>
+                  <td>Inputs user-specified text into selected field. Bypasses password/sensitive fields by default.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>select(value, target)</code></td>
+                  <td>Selects user-requested option from a mapped dropdown or combobox.</td>
+                </tr>
+                <tr>
+                  <td><code>press(key, target?)</code></td>
+                  <td>Sends permitted keyboard shortcuts (Enter, Tab, Escape, Ctrl+A/C/V) to target element.</td>
+                </tr>
+                <tr>
+                  <td><code>navigate(url)</code></td>
+                  <td>Navigates current tab to an explicit, validated HTTP/HTTPS destination URL.</td>
+                </tr>
+                <tr>
+                  <td><code>scroll(direction, amount?)</code></td>
+                  <td>Scrolls viewport smoothly up/down by bounded pixels or jumps to top/bottom.</td>
+                </tr>
+                <tr>
+                  <td><code>wait(seconds)</code></td>
+                  <td>Pauses execution for a bounded duration (up to 10 seconds) for DOM hydration.</td>
+                </tr>
+                <tr>
+                  <td><code>tabs_list()</code></td>
+                  <td>Lists open tabs with IDs, titles, and sanitized URLs.</td>
+                </tr>
+                <tr>
+                  <td><code>tabs_find(query)</code></td>
+                  <td>Searches tabs by partial URL or title; asks user if multiple tabs match closely.</td>
+                </tr>
+                <tr>
+                  <td><code>tabs_switch(tab_id)</code></td>
+                  <td>Switches focus to specified tab without navigating away.</td>
+                </tr>
+                <tr>
+                  <td><code>new_tab(url?)</code></td>
+                  <td>Opens new browser tab, optionally navigating to target URL.</td>
+                </tr>
+                <tr>
+                  <td><code>extract()</code></td>
+                  <td>Extracts readable page text, markdown structure, and interactive control labels to chat card.</td>
+                </tr>
+                <tr>
+                  <td><code>screenshot()</code></td>
+                  <td>Captures current viewport visible canvas when permitted. Stored locally.</td>
+                </tr>
+                <tr>
+                  <td><code>ask_user(question, choices?)</code></td>
+                  <td>Pauses execution and routes clarification question to chat panel for user answer.</td>
+                </tr>
+                <tr>
+                  <td><code>paste(text)</code></td>
+                  <td>Pastes text using browser clipboard API where explicitly authorized by user.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Reusable Workflows -->
+      <section id="skills" class="section-block" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <span class="section-eyebrow">Repeatable Automation</span>
+            <h2 id="skills-heading" class="section-title">Save workflows as skills. Replay with a slash.</h2>
+            <p class="section-desc">
+              After completing any browser task, click <strong>Save Skill</strong> to store the validated sequence. Run
+              them anytime by typing <code>/skill-name</code> in the chat composer.
+            </p>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:var(--space-xl);">
+            <div
+              style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:var(--space-xl);">
+              <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:8px;">1. Record Real Actions</h3>
+              <p style="font-size:0.925rem; color:var(--text-muted);">
+                Alfie saves only executed, validated tool actions and user prompt answers. No brittle pixel coordinates
+                or fragile absolute selectors.
+              </p>
+            </div>
+
+            <div
+              style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:var(--space-xl);">
+              <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:8px;">2. Dynamic Re-matching</h3>
+              <p style="font-size:0.925rem; color:var(--text-muted);">
+                When replaying a skill, targets are matched against a fresh page map rather than stale element indices.
+                If a target is missing, the skill halts cleanly.
+              </p>
+            </div>
+
+            <div
+              style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:var(--space-xl);">
+              <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:8px;">3. Data, Not Macros</h3>
+              <p style="font-size:0.925rem; color:var(--text-muted);">
+                Skills are clean JSON data structures, never executable JavaScript. Export, import, and backup your
+                workflows directly in Settings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Browser Store Install Section (No Zip Downloads!) -->
+      <section id="browsers" class="section-block" style="background:rgba(9,13,22,0.6);"
+        aria-labelledby="browsers-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <span class="section-eyebrow">Get the Extension</span>
+            <h2 id="browsers-heading" class="section-title">Available for your preferred browser.</h2>
+            <p class="section-desc">
+              Install Alfie directly from official extension stores. No manual zip extraction required. Built with
+              modern Manifest V3 standards.
+            </p>
+          </div>
+
+          <div class="browser-store-grid">
+            <!-- Google Chrome -->
+            <a href="[CHROME WEB STORE URL]" class="browser-store-card" target="_blank" rel="noopener noreferrer"
+              aria-label="Install Alfie for Google Chrome">
+              <div class="browser-card-header">
+                <img src="./assets/images/browser-chrome.svg" alt="Chrome Logo" class="browser-icon-img" width="44"
+                  height="44">
+                <div class="browser-name-block">
+                  <h3>Google Chrome</h3>
+                  <span>Chrome Web Store &middot; Manifest V3</span>
+                </div>
+              </div>
+              <p style="font-size:0.875rem; color:var(--text-muted); margin:0;">
+                Supports Chrome 121+ on Windows, macOS, and Linux. Uses MV3 Service Worker and offscreen document.
+              </p>
+              <div class="browser-store-btn">
+                <span>Add to Chrome</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </a>
+
+            <!-- Mozilla Firefox -->
+            <a href="[FIREFOX ADDONS URL]" class="browser-store-card" target="_blank" rel="noopener noreferrer"
+              aria-label="Install Alfie for Mozilla Firefox">
+              <div class="browser-card-header">
+                <img src="./assets/images/browser-firefox.svg" alt="Firefox Logo" class="browser-icon-img" width="44"
+                  height="44">
+                <div class="browser-name-block">
+                  <h3>Mozilla Firefox</h3>
+                  <span>Firefox Add-ons (AMO) &middot; MV3</span>
+                </div>
+              </div>
+              <p style="font-size:0.875rem; color:var(--text-muted); margin:0;">
+                Supports Firefox 140+ on Desktop and Android. Built with native background scripts and privacy
+                isolation.
+              </p>
+              <div class="browser-store-btn">
+                <span>Get Firefox Add-on</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </a>
+
+            <!-- Microsoft Edge -->
+            <a href="[EDGE ADDONS URL]" class="browser-store-card" target="_blank" rel="noopener noreferrer"
+              aria-label="Install Alfie for Microsoft Edge">
+              <div class="browser-card-header">
+                <img src="./assets/images/browser-edge.svg" alt="Edge Logo" class="browser-icon-img" width="44"
+                  height="44">
+                <div class="browser-name-block">
+                  <h3>Microsoft Edge</h3>
+                  <span>Microsoft Edge Add-ons &middot; MV3</span>
+                </div>
+              </div>
+              <p style="font-size:0.875rem; color:var(--text-muted); margin:0;">
+                Supports Edge 121+ with full native sidebar integration, local WASM inference, and custom shortcuts.
+              </p>
+              <div class="browser-store-btn">
+                <span>Get for Edge</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Release CTA -->
+      <section id="cta" class="section-block" style="text-align:center;" aria-labelledby="cta-heading">
+        <div class="container container-narrow">
+          <span class="section-eyebrow">GlitchLabs Open Development</span>
+          <h2 id="cta-heading" class="section-title">Experience local-first browser intelligence.</h2>
+          <p class="section-desc" style="margin: 0 auto var(--space-2xl);">
+            Alfie is being developed openly by <strong>GlitchLabs</strong> with privacy, safety, and deterministic
+            control at its core. Follow the project, inspect our technical and legal disclosures, or get in touch.
+          </p>
+
+          <div style="display:flex; justify-content:center; gap:var(--space-md); flex-wrap:wrap;">
+            <a href="./legal/" class="btn btn-secondary">
+              Review Privacy &amp; Legal Hub
+            </a>
+            <a href="mailto:[PUBLIC CONTACT EMAIL]" class="btn btn-primary">
+              Contact GlitchLabs
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="./assets/images/lawglitch-logo.svg" alt="GlitchLabs" width="30" height="30">
+              <span style="font-size:1.15rem; font-weight:700; color:#ffffff;">GlitchLabs</span>
+            </div>
+            <p>
+              GlitchLabs builds transparent, user-directed browser software and automation tools. Alfie is the flagship
+              local-first browser automation assistant.
+            </p>
+          </div>
+
+          <div class="footer-nav-col">
+            <h5>Product &amp; Tech</h5>
+            <ul>
+              <li><a href="#demo">Interactive Showcase</a></li>
+              <li><a href="#architecture">Local Inference Engine</a></li>
+              <li><a href="#schema">Tool Schema (16 Tools)</a></li>
+              <li><a href="#browsers">Chrome &middot; Firefox &middot; Edge</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-nav-col">
+            <h5>Legal &amp; Compliance</h5>
+            <ul>
+              <li><a href="./legal/">Legal &amp; Privacy Hub</a></li>
+              <li><a href="./legal/#sec-terms">Terms of Use</a></li>
+              <li><a href="./legal/#sec-cookies">No-Tracking Disclosure</a></li>
+              <li><a href="mailto:[PUBLIC CONTACT EMAIL]">Public Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>
+            &copy; <span id="current-year">2026</span> <strong>GlitchLabs</strong> &middot; A division of
+            <strong>LawGlitch</strong> (Sole Proprietorship of Sandipan Dutta). All rights reserved.
+          </div>
+          <div>
+            Hosted statically with Cloudflare Pages &middot; Local Three.js (MIT) &middot; Zero Web Trackers
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts: Relative paths for complete local Live Server compatibility -->
+  <script src="./assets/js/vendor/three.min.js" defer></script>
+  <script src="./assets/js/hero-3d.js" defer></script>
+  <script src="./assets/js/main.js" defer></script>
+</body>
+
+</html>
