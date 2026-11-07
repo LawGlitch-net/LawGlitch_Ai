@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://[CANONICAL DOMAIN]/sitemap.xml
+Sitemap: https://lawglitch.com/sitemap.xml

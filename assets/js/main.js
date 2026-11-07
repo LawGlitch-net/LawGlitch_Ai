@@ -165,11 +165,11 @@
     });
   }
 
-  // Approve button click
+  // Approve button click (Simulated execution)
   const approveBtn = document.getElementById('demo-approve-btn');
   if (approveBtn && approvalBox && stepStateTag) {
     approveBtn.addEventListener('click', function () {
-      approvalBox.innerHTML = '<span style="color:#10b981;font-size:0.75rem;font-weight:700;">✓ Action Approved &amp; Executed</span>';
+      approvalBox.innerHTML = '<span style="color:#10b981;font-size:0.75rem;font-weight:700;">✓ Action Approved &amp; Executed (Illustrative Preview)</span>';
       stepStateTag.textContent = 'Completed';
       stepStateTag.className = 'step-state-tag done';
     });

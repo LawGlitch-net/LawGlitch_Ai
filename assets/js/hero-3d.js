@@ -1,5 +1,5 @@
 /**
- * GlitchLabs — Cinematic 3D Hero Scene
+ * LawGlitch — Cinematic 3D Hero Scene
  * Procedural Three.js scene with orbital particle field, floating browser shell,
  * energy beams, holographic grid, and parallax camera for immersive depth.
  * Zero external 3D assets. Designed for visual impact and low GPU overhead.
