@@ -23,8 +23,8 @@ The website is a static-first, dependency-light four-page web application:
 As configured in `assets/js/products.js`:
 
 - **Microsoft Edge:** **Available Now** ([Alifie - Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/alifie/ghcjkpeimdeacochedajjlijbinmmege))
-- **Google Chrome:** **Coming Soon** (Store review in progress; disabled state without broken links)
-- **Mozilla Firefox:** **In Beta** (Active beta testing; disabled state with beta badge)
+- **Mozilla Firefox:** **Available Now** ([Alfie - Firefox Browser Add-ons](https://addons.mozilla.org/en-US/firefox/addon/alfie/))
+- **Google Chrome:** **Coming Soon** (Store review in progress; safe disabled state without broken links)
 
 Every install button on every page opens the shared, accessible **Install Modal** (`assets/js/install-modal.js`).
 

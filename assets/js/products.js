@@ -16,7 +16,7 @@
       category: 'Browser Automation & Assistance',
       status: 'available',
       badge: 'Available Now',
-      icon: 'assets/images/alfie-logo.svg',
+      icon: 'assets/images/alfie-logo/icon-128.png',
       detailUrl: 'products/',
       install: {
         edge: {
@@ -29,6 +29,16 @@
           icon: 'assets/images/browser-edge.svg',
           note: 'Supports Edge 121+ with native sidebar and local execution.'
         },
+        firefox: {
+          key: 'firefox',
+          label: 'Mozilla Firefox',
+          storeName: 'Firefox Add-ons (AMO)',
+          badge: 'Available Now',
+          status: 'available',
+          url: 'https://addons.mozilla.org/en-US/firefox/addon/alfie/',
+          icon: 'assets/images/browser-firefox.svg',
+          note: 'Official release on Firefox Add-ons (AMO).'
+        },
         chrome: {
           key: 'chrome',
           label: 'Google Chrome',
@@ -38,16 +48,6 @@
           url: '',
           icon: 'assets/images/browser-chrome.svg',
           note: 'Store listing is currently in review. Coming soon to Chrome Web Store.'
-        },
-        firefox: {
-          key: 'firefox',
-          label: 'Mozilla Firefox',
-          storeName: 'Firefox Add-ons (AMO)',
-          badge: 'In Beta',
-          status: 'beta',
-          url: '',
-          icon: 'assets/images/browser-firefox.svg',
-          note: 'Firefox build is currently in active beta testing.'
         }
       },
       features: [

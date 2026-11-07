@@ -39,7 +39,7 @@
 
     let browsersHtml = '';
     if (alfie && alfie.install) {
-      const bList = [alfie.install.edge, alfie.install.chrome, alfie.install.firefox];
+      const bList = [alfie.install.edge, alfie.install.firefox, alfie.install.chrome];
       browsersHtml = bList.map(b => {
         if (!b) return '';
         const isLive = b.status === 'available' && b.url && b.url.startsWith('https://');
@@ -96,7 +96,7 @@
       }).join('');
     }
 
-    const alfieIcon = basePath + (alfie ? alfie.icon.replace(/^\.?\/?/, '') : 'assets/images/alfie-logo.svg');
+    const alfieIcon = basePath + (alfie ? alfie.icon.replace(/^\.?\/?/, '') : 'assets/images/alfie-logo/icon-128.png');
 
     modal.innerHTML = `
       <div class="modal-dialog" role="document">
@@ -131,7 +131,7 @@
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
-            <span>Microsoft Edge is available now. Google Chrome is coming soon. Firefox is in beta testing.</span>
+            <span>Microsoft Edge and Mozilla Firefox are available now. Google Chrome is coming soon.</span>
           </div>
         </div>
       </div>
@@ -233,3 +233,4 @@
   });
 
 })();
+
