@@ -283,7 +283,7 @@ pre {
   left: 0;
   width: 100%;
   height: var(--header-height);
-  z-index: 100;
+  z-index: 1000;
   background: rgba(9, 13, 22, 0.8);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1637,10 +1637,8 @@ pre {
 .mobile-nav-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(4, 7, 14, 0.75);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 998;
+  background: rgba(4, 7, 14, 0.6);
+  z-index: 999;
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--transition-normal), visibility var(--transition-normal);
@@ -2422,7 +2420,7 @@ body.modal-open {
     transition: transform var(--transition-normal);
     visibility: hidden;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-    z-index: 999;
+    z-index: 1001;
     max-height: calc(100vh - var(--header-height));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
