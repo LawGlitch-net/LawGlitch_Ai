@@ -96,6 +96,19 @@ if (openBraces !== closeBraces) {
   console.log(`✓ CSS braces balanced (${openBraces} / ${closeBraces})`);
 }
 
+// Check JavaScript Syntax of all JS files
+const { execSync } = require('child_process');
+const jsFiles = ['assets/js/main.js', 'assets/js/products.js', 'assets/js/install-modal.js'];
+jsFiles.forEach(f => {
+  try {
+    execSync(`node -c "${f}"`);
+    console.log(`✓ JavaScript syntax valid for ${f}`);
+  } catch (err) {
+    console.error(`ERROR: Syntax error in ${f}!`);
+    totalErrors++;
+  }
+});
+
 // Verify no "GlitchLabs" in public HTML/JS user-facing copy
 const forbiddenBrand = 'GlitchLabs';
 pages.forEach(p => {

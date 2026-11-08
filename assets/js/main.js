@@ -29,7 +29,6 @@
   // 3. Mobile Navigation Menu Toggle with Backdrop & Scroll Lock
   const menuToggle = document.querySelector('.menu-toggle');
   const navMenu = document.querySelector('.nav-links');
-  const header = document.querySelector('.site-header');
 
   if (menuToggle && navMenu && header) {
     // Create backdrop element inside header so it shares the same stacking context
