@@ -29,15 +29,16 @@
   // 3. Mobile Navigation Menu Toggle with Backdrop & Scroll Lock
   const menuToggle = document.querySelector('.menu-toggle');
   const navMenu = document.querySelector('.nav-links');
+  const header = document.querySelector('.site-header');
 
-  if (menuToggle && navMenu) {
-    // Create backdrop element if it doesn't exist
-    let navBackdrop = document.querySelector('.mobile-nav-backdrop');
+  if (menuToggle && navMenu && header) {
+    // Create backdrop element inside header so it shares the same stacking context
+    let navBackdrop = header.querySelector('.mobile-nav-backdrop');
     if (!navBackdrop) {
       navBackdrop = document.createElement('div');
       navBackdrop.className = 'mobile-nav-backdrop';
       navBackdrop.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(navBackdrop);
+      header.appendChild(navBackdrop);
     }
 
     const closeMenu = function () {
@@ -58,12 +59,12 @@
 
     menuToggle.addEventListener('click', function () {
       const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-        if (isExpanded) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
 
     navBackdrop.addEventListener('click', closeMenu);
 
@@ -74,21 +75,27 @@
       }
     });
 
-      navMenu.querySelectorAll('a, button').forEach(function (link) {
-        link.addEventListener('click', function () {
+    // Handle clicks inside mobile navigation
+    navMenu.querySelectorAll('a, button').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const href = el.getAttribute('href');
+        // If it's a button (e.g. install modal), in-page anchor, or current page link: close menu
+        if (!href || href.startsWith('#') || el.classList.contains('active')) {
           if (navMenu.classList.contains('nav-open')) {
             closeMenu();
           }
-        });
-      });
-
-      // Close mobile menu on resize past mobile breakpoint
-      window.addEventListener('resize', function () {
-        if (window.innerWidth > 768 && navMenu.classList.contains('nav-open')) {
-          closeMenu();
         }
-      }, { passive: true });
-    }
+        // For external/relative page links, allow the browser to navigate naturally without interference
+      });
+    });
+
+    // Close mobile menu on resize past mobile breakpoint
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && navMenu.classList.contains('nav-open')) {
+        closeMenu();
+      }
+    }, { passive: true });
+  }
 
   // 4. Smooth Anchor Scrolling with Header Offset & Reduced Motion Check
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

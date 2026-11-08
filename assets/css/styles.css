@@ -172,7 +172,6 @@ body {
 /* Global Content Wrap */
 .page-wrapper {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -1636,9 +1635,12 @@ pre {
 /* Mobile Navigation Backdrop & Scroll Lock */
 .mobile-nav-backdrop {
   position: fixed;
-  inset: 0;
-  background: rgba(4, 7, 14, 0.6);
-  z-index: 999;
+  top: var(--header-height);
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - var(--header-height));
+  background: rgba(4, 7, 14, 0.65);
+  z-index: 1001;
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--transition-normal), visibility var(--transition-normal);
@@ -2420,15 +2422,17 @@ body.modal-open {
     transition: transform var(--transition-normal);
     visibility: hidden;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-    z-index: 1001;
+    z-index: 1002;
     max-height: calc(100vh - var(--header-height));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    pointer-events: none;
   }
 
   .nav-links.nav-open {
     transform: translateY(0);
     visibility: visible;
+    pointer-events: auto;
   }
 
   .nav-links a {
@@ -2440,6 +2444,10 @@ body.modal-open {
     display: block;
     width: 100%;
     transition: all var(--transition-fast);
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
   }
 
   .nav-links a:hover,
