@@ -17,32 +17,24 @@
   'use strict';
 
   let latestVersionData = {
-    version: '1.0.0',
-    url: 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip',
+    version: '1.0.1',
+    url: 'https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.1/alfie-chromium-v1.0.1.zip',
     versions: [
       {
-        version: '1.0.0',
-        release_tag: 'v1.0.0 (Latest)',
-        badge: 'Latest Stable',
+        version: '1.0.1',
+        release_tag: 'v1.0.1 (Latest)',
+        badge: 'Latest Release',
         released_at: '2026-11-02',
-        url: 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip',
-        release_notes: 'Full local browser automation, on-device LLM inference, keyboard DOM chip navigation, and local speech recognition.'
+        url: 'https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.1/alfie-chromium-v1.0.1.zip',
+        release_notes: 'experiment'
       },
       {
-        version: '0.9.8',
-        release_tag: 'v0.9.8',
+        version: '1.0.0',
+        release_tag: 'v1.0.0',
         badge: 'Stable',
-        released_at: '2026-10-18',
-        url: 'https://github.com/LawGlitch/Alfie/releases/download/v0.9.8/alfie-chromium.zip',
-        release_notes: 'Beta release introducing Ask First confirmation dialogs, custom prompt skills, and multi-tab automation.'
-      },
-      {
-        version: '0.9.2',
-        release_tag: 'v0.9.2',
-        badge: 'Legacy Preview',
-        released_at: '2026-09-30',
-        url: 'https://github.com/LawGlitch/Alfie/releases/download/v0.9.2/alfie-chromium.zip',
-        release_notes: 'Initial experimental Chromium build with basic element clicking and page mapping.'
+        released_at: '2026-11-02',
+        url: 'https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.0/alfie-chromium-v1.0.0.zip',
+        release_notes: 'Initial public release of Alfie. Introduces local semantic element resolution, natural-language browser interaction, lightweight HTTP-based agent integrations, and efficient browser automation. Tested across major social media platforms, contact forms, and regular websites.'
       }
     ]
   };
@@ -55,16 +47,50 @@
     return './';
   }
 
-  // Fetch latest version from latest.json with cache busting
+  // Fetch latest version from latest.json with cache busting and resilient multi-format parsing
   async function initVersion() {
     try {
       const basePath = getBasePath();
       const res = await fetch(basePath + 'latest.json?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
-        const data = await res.json();
+        let text = await res.text();
+        text = text.trim();
+        let data = null;
+
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          // If user wrote comma-separated objects like `{...}, {...}`:
+          try {
+            data = JSON.parse(`[${text}]`);
+          } catch (e2) {
+            console.error('Could not parse latest.json:', parseErr);
+          }
+        }
+
         if (data) {
-          latestVersionData = data;
-          const displayVer = data.version || (data.versions && data.versions[0] ? data.versions[0].version : '1.0.0');
+          if (Array.isArray(data)) {
+            let allVers = [];
+            data.forEach(item => {
+              if (item.versions && Array.isArray(item.versions)) {
+                allVers = allVers.concat(item.versions);
+              } else if (item.version) {
+                allVers.push(item);
+              }
+            });
+            const top = data[0] || {};
+            latestVersionData = {
+              version: top.version || (allVers[0] ? allVers[0].version : '1.0.1'),
+              url: top.url || (allVers[0] ? allVers[0].url : ''),
+              released_at: top.released_at || (allVers[0] ? allVers[0].released_at : ''),
+              release_notes: top.release_notes || (allVers[0] ? allVers[0].release_notes : ''),
+              versions: allVers.length > 0 ? allVers : data
+            };
+          } else {
+            latestVersionData = data;
+          }
+
+          const displayVer = latestVersionData.version || (latestVersionData.versions && latestVersionData.versions[0] ? latestVersionData.versions[0].version : '1.0.1');
           document.querySelectorAll('.js-latest-version, .js-alfie-version').forEach(el => {
             el.textContent = displayVer;
           });

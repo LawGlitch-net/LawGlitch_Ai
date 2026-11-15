@@ -1,33 +1,25 @@
 {
-  "latest": "1.0.0",
-  "version": "1.0.0",
-  "url": "https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip",
+  "latest": "1.0.1",
+  "version": "1.0.1",
+  "url": "https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.1/alfie-chromium-v1.0.1.zip",
   "released_at": "2026-11-02",
-  "release_notes": "Alfie Chromium v1.0.0 official release with full local browser automation, keyboard shortcuts, DOM chip navigation, and on-device privacy.",
+  "release_notes": "experiment",
   "versions": [
     {
-      "version": "1.0.0",
-      "release_tag": "v1.0.0 (Latest)",
-      "badge": "Latest Stable",
+      "version": "1.0.1",
+      "release_tag": "v1.0.1 (Latest)",
+      "badge": "Latest Release",
       "released_at": "2026-11-02",
-      "url": "https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip",
-      "release_notes": "Full local browser automation, on-device LLM inference, keyboard DOM chip navigation, and local speech recognition."
+      "url": "https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.1/alfie-chromium-v1.0.1.zip",
+      "release_notes": "experiment"
     },
     {
-      "version": "0.9.8",
-      "release_tag": "v0.9.8",
+      "version": "1.0.0",
+      "release_tag": "v1.0.0",
       "badge": "Stable",
-      "released_at": "2026-10-18",
-      "url": "https://github.com/LawGlitch/Alfie/releases/download/v0.9.8/alfie-chromium.zip",
-      "release_notes": "Beta release introducing Ask First confirmation dialogs, custom prompt skills, and multi-tab automation."
-    },
-    {
-      "version": "0.9.2",
-      "release_tag": "v0.9.2",
-      "badge": "Legacy Preview",
-      "released_at": "2026-09-30",
-      "url": "https://github.com/LawGlitch/Alfie/releases/download/v0.9.2/alfie-chromium.zip",
-      "release_notes": "Initial experimental Chromium build with basic element clicking and page mapping."
+      "released_at": "2026-11-02",
+      "url": "https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.0/alfie-chromium-v1.0.0.zip",
+      "release_notes": "Initial public release of Alfie. Introduces local semantic element resolution, natural-language browser interaction, lightweight HTTP-based agent integrations, and efficient browser automation. Tested across major social media platforms, contact forms, and regular websites."
     }
   ]
 }
