@@ -2,9 +2,11 @@
  * LawGlitch — Custom Integrations Interactive Directory
  * Features:
  * - Dynamic 3x3 Instagram Explore style grid (desktop & mobile)
- * - Autoplaying muted video previews with visible titles underneath
- * - Real-time keyword search
+ * - Autoplaying/preview video tiles with visible titles underneath
+ * - Robust YouTube and Instagram embedding & fallback thumbnail detection
+ * - Real-time search
  * - Modal popup with looping video player, sound toggle, Get-Integration button & scrollable description
+ * - Background scroll locking & custom sleek dark scrollbar (no white bar)
  * - Cache-busted instant JSON loading
  */
 
@@ -19,7 +21,14 @@
   // Helper to detect YouTube links
   function getYouTubeId(url) {
     if (!url) return null;
-    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/i);
+    return match ? match[1] : null;
+  }
+
+  // Helper to detect Instagram links
+  function getInstagramCode(url) {
+    if (!url) return null;
+    const match = url.match(/(?:instagram\.com\/(?:reel|p|tv)\/)([\w-]+)/i);
     return match ? match[1] : null;
   }
 
@@ -78,50 +87,74 @@
       return;
     }
 
-    gridEl.innerHTML = items.map((item, idx) => {
+    gridEl.innerHTML = items.map((item) => {
       const ytId = getYouTubeId(item.video_url);
+      const igCode = getInstagramCode(item.video_url);
       const isImg = isImageUrl(item.video_url);
 
       let mediaHtml = '';
+      const thumbnailSrc = item.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null);
+
       if (ytId) {
         mediaHtml = `
-          <div class="explore-media-wrap yt-wrap">
-            <iframe
-              src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytId}&playsinline=1"
-              title="${item.title}"
-              frameborder="0"
-              allow="autoplay; encrypted-media"
-              allowfullscreen
-              tabindex="-1">
-            </iframe>
-            <div class="explore-media-overlay" aria-hidden="true"></div>
+          <div class="explore-media-wrap yt-preview-wrap">
+            <img src="${thumbnailSrc}" alt="${item.title}" class="explore-preview-img" loading="lazy">
+            <div class="explore-video-overlay-play" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </div>
+            <div class="explore-video-badge" aria-hidden="true">
+              <span>YouTube</span>
+            </div>
+          </div>
+        `;
+      } else if (igCode) {
+        mediaHtml = `
+          <div class="explore-media-wrap ig-preview-wrap">
+            ${thumbnailSrc ? `<img src="${thumbnailSrc}" alt="${item.title}" class="explore-preview-img" loading="lazy">` : `
+              <div class="ig-fallback-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram Reel</span>
+              </div>
+            `}
+            <div class="explore-video-badge" aria-hidden="true">
+              <span>Instagram</span>
+            </div>
           </div>
         `;
       } else if (isImg) {
         mediaHtml = `
           <div class="explore-media-wrap img-wrap">
-            <img src="${item.video_url}" alt="${item.title}" loading="lazy">
+            <img src="${item.video_url}" alt="${item.title}" class="explore-preview-img" loading="lazy">
           </div>
         `;
       } else {
         // Direct video (mp4, webm, etc.)
-        const posterAttr = item.thumbnail ? `poster="${item.thumbnail}"` : '';
+        const posterAttr = thumbnailSrc ? `poster="${thumbnailSrc}"` : '';
         mediaHtml = `
           <div class="explore-media-wrap video-wrap">
             <video
-              src="${item.video_url}"
+              src="${item.video_url}#t=0.001"
               ${posterAttr}
               autoplay
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="auto"
               aria-hidden="true">
             </video>
-            <div class="explore-video-badge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            <div class="explore-video-overlay-play" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
               </svg>
+            </div>
+            <div class="explore-video-badge" aria-hidden="true">
+              <span>Video</span>
             </div>
           </div>
         `;
@@ -162,9 +195,7 @@
       v.muted = true;
       const playPromise = v.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Autoplay was prevented by browser policy
-        });
+        playPromise.catch(() => {});
       }
     });
   }
@@ -215,7 +246,7 @@
 
     modalEl = document.createElement('div');
     modalEl.id = 'integration-detail-modal';
-    modalEl.className = 'modal-backdrop';
+    modalEl.className = 'modal-backdrop modal-backdrop-strict';
     modalEl.setAttribute('role', 'dialog');
     modalEl.setAttribute('aria-modal', 'true');
     modalEl.style.display = 'none';
@@ -234,8 +265,8 @@
         <div class="integration-modal-video-stage">
           <div id="modal-video-container" class="modal-video-mount"></div>
 
-          <!-- Video Playback & Sound Floating Controls -->
-          <div class="modal-video-controls-overlay">
+          <!-- Video Playback & Sound Floating Controls (For direct video) -->
+          <div class="modal-video-controls-overlay" id="modal-video-controls">
             <button type="button" class="video-ctrl-btn" id="modal-video-toggle-play" aria-label="Play or Pause video">
               <svg class="ctrl-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <rect x="6" y="4" width="4" height="16"></rect>
@@ -272,8 +303,8 @@
             </a>
           </div>
 
-          <!-- Full Description Scrollable -->
-          <div class="integration-modal-desc-scroll-wrap">
+          <!-- Full Description Scrollable (Custom dark scrollbar, no white bar) -->
+          <div class="integration-modal-desc-scroll-wrap" id="modal-desc-scroll-wrap">
             <h5 class="desc-heading">Overview &amp; Capabilities</h5>
             <p id="modal-integration-desc" class="integration-modal-desc-text"></p>
           </div>
@@ -282,6 +313,22 @@
     `;
 
     document.body.appendChild(modalEl);
+
+    // Prevent background scrolling when focused on modal
+    modalEl.addEventListener('wheel', function (e) {
+      const scrollWrap = modalEl.querySelector('#modal-desc-scroll-wrap');
+      if (scrollWrap && scrollWrap.contains(e.target)) {
+        // Scrolling inside description box: allow scroll inside, but prevent bubble to body
+        const isAtTop = scrollWrap.scrollTop <= 0 && e.deltaY < 0;
+        const isAtBottom = (scrollWrap.scrollHeight - scrollWrap.scrollTop <= scrollWrap.clientHeight + 2) && e.deltaY > 0;
+        if (isAtTop || isAtBottom) {
+          e.preventDefault();
+        }
+      } else {
+        // Anywhere outside description box: prevent scrolling entirely
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     // Close handlers
     modalEl.querySelector('#integration-modal-close').addEventListener('click', closeIntegrationModal);
@@ -310,8 +357,13 @@
     getBtn.href = item.get_integration_url || '#';
     getBtn.setAttribute('aria-label', `Get ${item.title} integration`);
 
-    // Mount full looping video
+    // Reset description scroll position to top
+    const descWrap = modal.querySelector('#modal-desc-scroll-wrap');
+    if (descWrap) descWrap.scrollTop = 0;
+
+    // Mount video / embed
     const container = modal.querySelector('#modal-video-container');
+    const controlsWrap = modal.querySelector('#modal-video-controls');
     const playBtn = modal.querySelector('#modal-video-toggle-play');
     const soundBtn = modal.querySelector('#modal-video-toggle-sound');
     const pauseIcon = modal.querySelector('.ctrl-icon-pause');
@@ -320,42 +372,49 @@
     const unmutedIcon = modal.querySelector('.ctrl-icon-unmuted');
 
     const ytId = getYouTubeId(item.video_url);
+    const igCode = getInstagramCode(item.video_url);
     const isImg = isImageUrl(item.video_url);
 
     container.innerHTML = '';
     currentModalVideo = null;
     isSoundEnabled = false;
 
-    // Reset icons
+    // Reset icon states
     pauseIcon.style.display = 'block';
     playIcon.style.display = 'none';
     mutedIcon.style.display = 'block';
     unmutedIcon.style.display = 'none';
 
     if (ytId) {
-      // YouTube embed
+      // YouTube embed with autoplay and controls
+      controlsWrap.style.display = 'none';
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&enablejsapi=1`;
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${ytId}&playsinline=1`;
+      iframe.title = item.title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'modal-full-video';
+      container.appendChild(iframe);
+    } else if (igCode) {
+      // Instagram reel/post embed
+      controlsWrap.style.display = 'none';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.instagram.com/reel/${igCode}/embed/`;
       iframe.title = item.title;
       iframe.allow = 'autoplay; encrypted-media';
       iframe.allowFullscreen = true;
       iframe.className = 'modal-full-video';
       container.appendChild(iframe);
-      if (playBtn) playBtn.style.display = 'none';
-      if (soundBtn) soundBtn.style.display = 'none';
     } else if (isImg) {
+      controlsWrap.style.display = 'none';
       const img = document.createElement('img');
       img.src = item.video_url;
       img.alt = item.title;
       img.className = 'modal-full-video';
       container.appendChild(img);
-      if (playBtn) playBtn.style.display = 'none';
-      if (soundBtn) soundBtn.style.display = 'none';
     } else {
-      // Native Video
-      if (playBtn) playBtn.style.display = 'flex';
-      if (soundBtn) soundBtn.style.display = 'flex';
-
+      // Native direct video
+      controlsWrap.style.display = 'flex';
       const video = document.createElement('video');
       video.src = item.video_url;
       if (item.thumbnail) video.poster = item.thumbnail;
@@ -403,6 +462,7 @@
 
     modal.style.display = 'flex';
     document.body.classList.add('modal-open');
+    document.documentElement.classList.add('modal-open');
     getBtn.focus();
   }
 
@@ -417,6 +477,7 @@
 
     modalEl.style.display = 'none';
     document.body.classList.remove('modal-open');
+    document.documentElement.classList.remove('modal-open');
   }
 
   document.addEventListener('DOMContentLoaded', () => {

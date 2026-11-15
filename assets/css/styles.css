@@ -3067,14 +3067,14 @@ body.modal-open {
 /* Virtual Animated Cursor */
 .anim-cursor {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 80%;
+  left: 15%;
   width: 24px;
   height: 24px;
   z-index: 40;
   pointer-events: none;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: translate(150%, 150%);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate(-3px, -3px);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
@@ -4173,6 +4173,10 @@ body.modal-open {
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
 }
 
+.modal-dialog-integration {
+  color-scheme: dark;
+}
+
 .integration-modal-desc-scroll-wrap {
   background: rgba(10, 15, 28, 0.6);
   border: 1px solid var(--border-subtle);
@@ -4180,6 +4184,28 @@ body.modal-open {
   padding: 16px;
   max-height: 180px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.45) transparent;
+}
+
+.integration-modal-desc-scroll-wrap::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+.integration-modal-desc-scroll-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.integration-modal-desc-scroll-wrap::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.45);
+  border-radius: 4px;
+}
+
+.integration-modal-desc-scroll-wrap::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.8);
 }
 
 .desc-heading {
@@ -4297,5 +4323,199 @@ body.modal-open {
   .btn-get-integration {
     width: 100%;
     justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   Skip Link Override (Requested Removal from Display)
+   ========================================================================== */
+.skip-link {
+  display: none !important;
+}
+
+/* Modal Open Background Lock */
+body.modal-open, html.modal-open {
+  overflow: hidden !important;
+  height: 100vh !important;
+  touch-action: none;
+}
+
+/* ==========================================================================
+   Version Picker Modal Styles
+   ========================================================================== */
+.modal-dialog-versions {
+  max-width: 580px;
+  width: 92%;
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  color-scheme: dark;
+}
+
+.modal-body-versions {
+  padding: var(--space-lg);
+  max-height: 75vh;
+  overflow-y: auto;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.45) transparent;
+}
+
+.modal-body-versions::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+.modal-body-versions::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.45);
+  border-radius: 4px;
+}
+
+.version-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.version-choice-card {
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.version-choice-card:hover {
+  border-color: rgba(99, 102, 241, 0.45);
+  background: rgba(26, 36, 56, 0.85);
+}
+
+.version-choice-card.is-latest {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.version-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.version-tag-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ver-tag {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.ver-date {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.ver-notes {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.version-card-action {
+  margin-top: 4px;
+}
+
+/* Explore Grid Video Preview Overlays */
+.explore-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.explore-video-overlay-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+  pointer-events: none;
+}
+
+.explore-card:hover .explore-video-overlay-play {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: rgba(99, 102, 241, 0.85);
+}
+
+.ig-fallback-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(131, 58, 180, 0.2), rgba(253, 29, 29, 0.2), rgba(252, 176, 69, 0.2));
+  color: #ffffff;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Dedicated Section: See Alfie in action
+   ========================================================================== */
+.see-alfie-section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.08), transparent 70%);
+}
+
+.action-title {
+  margin-bottom: var(--space-xl);
+  font-size: 2.25rem;
+}
+
+.action-video-frame {
+  width: 100%;
+  max-width: 920px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.15);
+  background: #000000;
+}
+
+.action-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .action-title {
+    font-size: 1.75rem;
   }
 }

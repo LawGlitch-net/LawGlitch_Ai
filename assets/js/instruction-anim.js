@@ -1,5 +1,5 @@
 /**
- * LawGlitch — Code-Crafted Installation Instruction Animation & Chromium Downloader
+ * LawGlitch — Code-Crafted Installation Instruction Animation, Version Picker & Chromium Downloader
  * 100% vector, HTML/CSS/JS simulation of:
  * 1. Download file via download button (alfie-chromium.zip)
  * 2. Native File System Manager (Windows File Explorer)
@@ -7,7 +7,10 @@
  * 4. Chromium browser //extensions + enable Developer mode
  * 5. Load unpacked extracted folder (alfie)
  *
- * Plus forced-destination download handler via File System Access API.
+ * Plus:
+ * - Precise target-based animated cursor movements
+ * - Multi-version popup modal from latest.json
+ * - Forced-destination download handler via File System Access API
  */
 
 (function (root) {
@@ -15,7 +18,33 @@
 
   let latestVersionData = {
     version: '1.0.0',
-    url: 'https://github.com/LawGlitch/Alfie/releases/latest/download/alfie-chromium.zip'
+    url: 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip',
+    versions: [
+      {
+        version: '1.0.0',
+        release_tag: 'v1.0.0 (Latest)',
+        badge: 'Latest Stable',
+        released_at: '2026-11-02',
+        url: 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip',
+        release_notes: 'Full local browser automation, on-device LLM inference, keyboard DOM chip navigation, and local speech recognition.'
+      },
+      {
+        version: '0.9.8',
+        release_tag: 'v0.9.8',
+        badge: 'Stable',
+        released_at: '2026-10-18',
+        url: 'https://github.com/LawGlitch/Alfie/releases/download/v0.9.8/alfie-chromium.zip',
+        release_notes: 'Beta release introducing Ask First confirmation dialogs, custom prompt skills, and multi-tab automation.'
+      },
+      {
+        version: '0.9.2',
+        release_tag: 'v0.9.2',
+        badge: 'Legacy Preview',
+        released_at: '2026-09-30',
+        url: 'https://github.com/LawGlitch/Alfie/releases/download/v0.9.2/alfie-chromium.zip',
+        release_notes: 'Initial experimental Chromium build with basic element clicking and page mapping.'
+      }
+    ]
   };
 
   function getBasePath() {
@@ -33,10 +62,11 @@
       const res = await fetch(basePath + 'latest.json?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        if (data && data.version) {
+        if (data) {
           latestVersionData = data;
+          const displayVer = data.version || (data.versions && data.versions[0] ? data.versions[0].version : '1.0.0');
           document.querySelectorAll('.js-latest-version, .js-alfie-version').forEach(el => {
-            el.textContent = data.version;
+            el.textContent = displayVer;
           });
         }
       }
@@ -46,17 +76,19 @@
   }
 
   // Forces browser to prompt the user to choose download destination folder
-  async function forceDownloadChromium(e) {
-    if (e && e.preventDefault) e.preventDefault();
+  async function forceDownloadChromium(urlOrEvent, customFilename) {
+    let targetUrl = typeof urlOrEvent === 'string' ? urlOrEvent : latestVersionData.url;
+    let filename = customFilename || 'alfie-chromium.zip';
 
-    const filename = 'alfie-chromium.zip';
-    let targetUrl = latestVersionData.url;
-    if (!targetUrl || targetUrl.startsWith('<')) {
-      targetUrl = 'https://github.com/LawGlitch/Alfie/releases/latest/download/alfie-chromium.zip';
+    if (urlOrEvent && urlOrEvent.preventDefault) {
+      urlOrEvent.preventDefault();
     }
 
-    // Attempt 1: File System Access API (Standard on Chromium: Chrome, Edge, Brave, Opera, Arc)
-    // This explicitly invokes the native OS "Save As" file dialog, forcing destination selection
+    if (!targetUrl || targetUrl.startsWith('<')) {
+      targetUrl = 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip';
+    }
+
+    // Attempt: File System Access API (Standard on Chromium: Chrome, Edge, Brave, Opera, Arc)
     if (typeof window.showSaveFilePicker === 'function') {
       try {
         const handle = await window.showSaveFilePicker({
@@ -67,7 +99,6 @@
           }]
         });
 
-        // Try streaming the target file to the user-selected destination
         try {
           const response = await fetch(targetUrl, { mode: 'cors' });
           if (response.ok) {
@@ -115,6 +146,118 @@
     }, 4500);
   }
 
+  // Version Picker Modal (shown when clicking download)
+  let versionModalEl = null;
+
+  function openVersionPickerModal() {
+    if (!versionModalEl) {
+      versionModalEl = document.createElement('div');
+      versionModalEl.id = 'alfie-version-modal';
+      versionModalEl.className = 'modal-backdrop modal-backdrop-strict';
+      versionModalEl.setAttribute('role', 'dialog');
+      versionModalEl.setAttribute('aria-modal', 'true');
+      versionModalEl.setAttribute('aria-labelledby', 'version-modal-title');
+      document.body.appendChild(versionModalEl);
+
+      versionModalEl.addEventListener('click', (e) => {
+        if (e.target === versionModalEl) closeVersionPickerModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && versionModalEl.style.display !== 'none') {
+          closeVersionPickerModal();
+        }
+      });
+    }
+
+    const versions = latestVersionData.versions || [
+      {
+        version: latestVersionData.version || '1.0.0',
+        release_tag: 'v' + (latestVersionData.version || '1.0.0'),
+        badge: 'Latest',
+        released_at: latestVersionData.released_at || '2026-11-02',
+        url: latestVersionData.url || 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip',
+        release_notes: latestVersionData.release_notes || 'Official release with local browser automation.'
+      }
+    ];
+
+    const basePath = getBasePath();
+
+    versionModalEl.innerHTML = `
+      <div class="modal-dialog modal-dialog-versions" role="document">
+        <div class="modal-header">
+          <div class="modal-brand-badge">
+            <img src="${basePath}assets/images/chromium.svg" alt="Chromium" width="28" height="28">
+            <div class="modal-brand-text">
+              <span class="modal-eyebrow">Available Releases</span>
+              <h3 id="version-modal-title" class="modal-title">Select Alfie Version</h3>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" id="version-modal-close" aria-label="Close dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body modal-body-versions">
+          <p class="modal-desc" style="margin-bottom:var(--space-md);">
+            Choose the build of Alfie you would like to download. All builds run 100% locally on-device.
+          </p>
+
+          <div class="version-cards-list">
+            ${versions.map((ver, idx) => `
+              <div class="version-choice-card ${idx === 0 ? 'is-latest' : ''}">
+                <div class="version-card-top">
+                  <div class="version-tag-group">
+                    <strong class="ver-tag">${ver.release_tag || 'v' + ver.version}</strong>
+                    <span class="status-pill ${idx === 0 ? 'status-pill-success' : 'status-pill-neutral'}">${ver.badge || 'Release'}</span>
+                  </div>
+                  <span class="ver-date">Released ${ver.released_at}</span>
+                </div>
+                <p class="ver-notes">${ver.release_notes}</p>
+                <div class="version-card-action">
+                  <button type="button" class="btn ${idx === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm js-download-ver"
+                    data-url="${ver.url}" data-filename="alfie-chromium-v${ver.version}.zip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download .ZIP (${ver.version})
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    versionModalEl.querySelector('#version-modal-close').addEventListener('click', closeVersionPickerModal);
+
+    versionModalEl.querySelectorAll('.js-download-ver').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const url = btn.dataset.url;
+        const filename = btn.dataset.filename;
+        forceDownloadChromium(url, filename);
+        closeVersionPickerModal();
+      });
+    });
+
+    versionModalEl.style.display = 'flex';
+    document.body.classList.add('modal-open');
+    document.documentElement.classList.add('modal-open');
+  }
+
+  function closeVersionPickerModal() {
+    if (!versionModalEl) return;
+    versionModalEl.style.display = 'none';
+    document.body.classList.remove('modal-open');
+    document.documentElement.classList.remove('modal-open');
+  }
+
   // Component Builder for the Step-by-Step Code Animation
   function createInstructionAnimation(mountEl) {
     if (!mountEl) return;
@@ -148,7 +291,7 @@
         </div>
 
         <!-- Animation Screen / Stage -->
-        <div class="code-anim-stage">
+        <div class="code-anim-stage" id="anim-stage">
           <!-- Window Title Bar -->
           <div class="anim-window-header">
             <div class="anim-window-dots">
@@ -170,7 +313,7 @@
             </div>
           </div>
 
-          <!-- Animated Virtual Mouse Cursor -->
+          <!-- Animated Virtual Mouse Cursor (Stage coordinates) -->
           <div class="anim-cursor" id="anim-cursor" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <path d="M4 3 L20 12 L12.5 13.5 L9 21 L6 19.5 L9 13.5 L4 3 Z" fill="#ffffff" stroke="#090d16" stroke-width="1.5" stroke-linejoin="round"/>
@@ -382,9 +525,11 @@
       'Step 5: Click Load Unpacked & select extracted alfie folder'
     ];
 
-    function setCursorPos(xPercent, yPercent, isClick = false) {
+    // Absolute stage percentage cursor positioning
+    function setCursorPos(stagePercentX, stagePercentY, isClick = false) {
       if (!cursor) return;
-      cursor.style.transform = `translate(${xPercent}%, ${yPercent}%)`;
+      cursor.style.left = stagePercentX + '%';
+      cursor.style.top = stagePercentY + '%';
       if (isClick) {
         cursor.classList.add('clicking');
         setTimeout(() => cursor.classList.remove('clicking'), 400);
@@ -392,12 +537,10 @@
     }
 
     function runStepScene(step) {
-      // Update step nav buttons
       mountEl.querySelectorAll('.anim-step-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.step, 10) === step);
       });
 
-      // Update scene visibility
       mountEl.querySelectorAll('.anim-scene').forEach(scene => scene.classList.remove('active'));
       const activeScene = mountEl.querySelector(`#scene-${step}`);
       if (activeScene) activeScene.classList.add('active');
@@ -410,33 +553,33 @@
       if (step === 1) {
         const tray = mountEl.querySelector('#mock-dl-tray');
         if (tray) tray.classList.remove('is-active');
-        setCursorPos(150, 220);
+        setCursorPos(15, 80);
         setTimeout(() => {
-          setCursorPos(220, 150);
+          setCursorPos(50, 68);
           setTimeout(() => {
-            setCursorPos(220, 150, true);
+            setCursorPos(50, 68, true);
             if (tray) tray.classList.add('is-active');
           }, 700);
-        }, 500);
+        }, 400);
       } else if (step === 2) {
-        setCursorPos(120, 120);
+        setCursorPos(20, 30);
         setTimeout(() => {
-          setCursorPos(250, 130);
-        }, 600);
+          setCursorPos(65, 55);
+        }, 500);
       } else if (step === 3) {
         const ctxMenu = mountEl.querySelector('#mock-context-menu');
         const extractedFolder = mountEl.querySelector('#mock-extracted-folder');
         if (ctxMenu) ctxMenu.classList.remove('is-visible');
         if (extractedFolder) extractedFolder.classList.remove('is-visible');
 
-        setCursorPos(210, 130);
+        setCursorPos(42, 45);
         setTimeout(() => {
-          setCursorPos(210, 130, true);
+          setCursorPos(42, 45, true);
           if (ctxMenu) ctxMenu.classList.add('is-visible');
           setTimeout(() => {
-            setCursorPos(240, 150);
+            setCursorPos(55, 52);
             setTimeout(() => {
-              setCursorPos(240, 150, true);
+              setCursorPos(55, 52, true);
               if (ctxMenu) ctxMenu.classList.remove('is-visible');
               if (extractedFolder) extractedFolder.classList.add('is-visible');
             }, 600);
@@ -445,22 +588,22 @@
       } else if (step === 4) {
         const sw = mountEl.querySelector('#mock-devmode-switch');
         if (sw) sw.classList.remove('is-on');
-        setCursorPos(150, 200);
+        setCursorPos(25, 65);
         setTimeout(() => {
-          setCursorPos(340, 70);
+          setCursorPos(86, 18);
           setTimeout(() => {
-            setCursorPos(340, 70, true);
+            setCursorPos(86, 18, true);
             if (sw) sw.classList.add('is-on');
           }, 700);
-        }, 600);
+        }, 500);
       } else if (step === 5) {
         const extCard = mountEl.querySelector('#mock-ext-card');
         if (extCard) extCard.classList.remove('is-visible');
-        setCursorPos(200, 150);
+        setCursorPos(75, 65);
         setTimeout(() => {
-          setCursorPos(110, 110);
+          setCursorPos(18, 30);
           setTimeout(() => {
-            setCursorPos(110, 110, true);
+            setCursorPos(18, 30, true);
             setTimeout(() => {
               if (extCard) extCard.classList.add('is-visible');
             }, 300);
@@ -472,7 +615,7 @@
       if (progressBar) {
         progressBar.style.transition = 'none';
         progressBar.style.width = '0%';
-        void progressBar.offsetWidth; // reflow
+        void progressBar.offsetWidth;
         progressBar.style.transition = `width ${stepDuration}ms linear`;
         progressBar.style.width = '100%';
       }
@@ -534,7 +677,7 @@
 
         <!-- Chromium Download Action Container -->
         <div class="alfie-dl-center-box">
-          <button type="button" class="btn btn-chromium-download js-force-download" id="alfie-chromium-dl-btn">
+          <button type="button" class="btn btn-chromium-download js-open-versions-modal" id="alfie-chromium-dl-btn">
             <span class="cr-icon-spin-wrapper">
               <img src="${basePath}assets/images/chromium.svg" alt="Chromium" class="cr-icon-svg" width="36" height="36">
             </span>
@@ -594,10 +737,13 @@
       createInstructionAnimation(mount);
     }
 
-    // Attach forced destination download handler
+    // Attach version modal popup handler
     const dlBtn = containerEl.querySelector('#alfie-chromium-dl-btn');
     if (dlBtn) {
-      dlBtn.addEventListener('click', forceDownloadChromium);
+      dlBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openVersionPickerModal();
+      });
     }
   }
 
@@ -606,7 +752,9 @@
     initVersion: initVersion,
     createAnimation: createInstructionAnimation,
     renderSection: renderChromiumDownloadSection,
-    forceDownload: forceDownloadChromium
+    forceDownload: forceDownloadChromium,
+    openVersionsModal: openVersionPickerModal,
+    closeVersionsModal: closeVersionPickerModal
   };
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -617,9 +765,12 @@
       renderChromiumDownloadSection(el);
     });
 
-    // Wire up any standalone forced download buttons
-    document.querySelectorAll('.js-force-download').forEach(btn => {
-      btn.addEventListener('click', forceDownloadChromium);
+    // Wire up any buttons asking to open versions modal
+    document.querySelectorAll('.js-open-versions-modal').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openVersionPickerModal();
+      });
     });
   });
 
