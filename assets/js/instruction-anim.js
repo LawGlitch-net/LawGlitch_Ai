@@ -8,7 +8,7 @@
  * 5. Load unpacked extracted folder (alfie)
  *
  * Plus:
- * - Precise target-based animated cursor movements
+ * - Dynamic target-bounding-rect cursor tracking (flawless on both desktop and mobile)
  * - Multi-version popup modal from latest.json
  * - Forced-destination download handler via File System Access API
  */
@@ -177,7 +177,7 @@
         badge: 'Latest',
         released_at: latestVersionData.released_at || '2026-11-02',
         url: latestVersionData.url || 'https://github.com/LawGlitch/Alfie/releases/download/v1.0.0/alfie-chromium.zip',
-        release_notes: latestVersionData.release_notes || 'Official release with local browser automation.'
+        release_notes: 'Official release with local browser automation.'
       }
     ];
 
@@ -238,7 +238,7 @@
     versionModalEl.querySelector('#version-modal-close').addEventListener('click', closeVersionPickerModal);
 
     versionModalEl.querySelectorAll('.js-download-ver').forEach(btn => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', () => {
         const url = btn.dataset.url;
         const filename = btn.dataset.filename;
         forceDownloadChromium(url, filename);
@@ -266,27 +266,27 @@
 
     mountEl.innerHTML = `
       <div class="code-anim-container" role="region" aria-label="Alfie Chromium Installation Instructions Animation">
-        <!-- Top Step Pills -->
+        <!-- Top Step Pills (Compact & Mobile-Responsive) -->
         <div class="code-anim-steps-nav">
           <button type="button" class="anim-step-btn active" data-step="1">
             <span class="step-num">1</span>
-            <span class="step-label">Download ZIP</span>
+            <span class="step-label">Download</span>
           </button>
           <button type="button" class="anim-step-btn" data-step="2">
             <span class="step-num">2</span>
-            <span class="step-label">File Explorer</span>
+            <span class="step-label">Explorer</span>
           </button>
           <button type="button" class="anim-step-btn" data-step="3">
             <span class="step-num">3</span>
-            <span class="step-label">Extract ZIP</span>
+            <span class="step-label">Extract</span>
           </button>
           <button type="button" class="anim-step-btn" data-step="4">
             <span class="step-num">4</span>
-            <span class="step-label">Developer Mode</span>
+            <span class="step-label">Dev Mode</span>
           </button>
           <button type="button" class="anim-step-btn" data-step="5">
             <span class="step-num">5</span>
-            <span class="step-label">Load Unpacked</span>
+            <span class="step-label">Load</span>
           </button>
         </div>
 
@@ -432,7 +432,7 @@
                   <span class="chrome-url">chrome://extensions</span>
                 </div>
                 <div class="chrome-devmode-toggle-wrap">
-                  <span class="devmode-label">Developer mode</span>
+                  <span class="devmode-label">Dev mode</span>
                   <div class="devmode-switch" id="mock-devmode-switch">
                     <span class="switch-knob"></span>
                   </div>
@@ -456,7 +456,7 @@
                   <span class="chrome-url">chrome://extensions</span>
                 </div>
                 <div class="chrome-devmode-toggle-wrap">
-                  <span class="devmode-label">Developer mode</span>
+                  <span class="devmode-label">Dev mode</span>
                   <div class="devmode-switch is-on">
                     <span class="switch-knob"></span>
                   </div>
@@ -467,7 +467,7 @@
                 <button type="button" class="chrome-btn is-target" id="mock-load-unpacked-btn">
                   📂 Load unpacked
                 </button>
-                <button type="button" class="chrome-btn" disabled>Pack extension</button>
+                <button type="button" class="chrome-btn" disabled>Pack</button>
                 <button type="button" class="chrome-btn" disabled>Update</button>
               </div>
               <div class="chrome-page-content">
@@ -516,6 +516,7 @@
     const playPauseBtn = mountEl.querySelector('#anim-toggle-play');
     const playIcon = mountEl.querySelector('.icon-play');
     const pauseIcon = mountEl.querySelector('.icon-pause');
+    const stage = mountEl.querySelector('#anim-stage');
 
     const stepTitles = [
       'Step 1: Download alfie-chromium.zip using download button',
@@ -536,6 +537,23 @@
       }
     }
 
+    // Dynamic bounding-rect target tracking: tracks actual DOM position on any screen width
+    function moveCursorToTarget(targetSelector, isClick = false, fallbackX = 50, fallbackY = 50) {
+      if (!stage || !cursor) return;
+      const target = mountEl.querySelector(targetSelector);
+      if (target && target.offsetParent !== null) {
+        const sRect = stage.getBoundingClientRect();
+        const tRect = target.getBoundingClientRect();
+        if (sRect.width > 0 && sRect.height > 0) {
+          const xPercent = ((tRect.left + (tRect.width / 2) - sRect.left) / sRect.width) * 100;
+          const yPercent = ((tRect.top + (tRect.height / 2) - sRect.top) / sRect.height) * 100;
+          setCursorPos(Math.max(5, Math.min(95, xPercent)), Math.max(5, Math.min(95, yPercent)), isClick);
+          return;
+        }
+      }
+      setCursorPos(fallbackX, fallbackY, isClick);
+    }
+
     function runStepScene(step) {
       mountEl.querySelectorAll('.anim-step-btn').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.step, 10) === step);
@@ -549,22 +567,22 @@
         titleEl.textContent = stepTitles[step - 1];
       }
 
-      // Step specific cursor movements & visual events
+      // Step specific cursor movements & visual events (responsive dynamically)
       if (step === 1) {
         const tray = mountEl.querySelector('#mock-dl-tray');
         if (tray) tray.classList.remove('is-active');
         setCursorPos(15, 80);
         setTimeout(() => {
-          setCursorPos(50, 68);
+          moveCursorToTarget('#mock-dl-btn', false, 50, 68);
           setTimeout(() => {
-            setCursorPos(50, 68, true);
+            moveCursorToTarget('#mock-dl-btn', true, 50, 68);
             if (tray) tray.classList.add('is-active');
           }, 700);
         }, 400);
       } else if (step === 2) {
         setCursorPos(20, 30);
         setTimeout(() => {
-          setCursorPos(65, 55);
+          moveCursorToTarget('#mock-zip-file', false, 65, 55);
         }, 500);
       } else if (step === 3) {
         const ctxMenu = mountEl.querySelector('#mock-context-menu');
@@ -572,14 +590,14 @@
         if (ctxMenu) ctxMenu.classList.remove('is-visible');
         if (extractedFolder) extractedFolder.classList.remove('is-visible');
 
-        setCursorPos(42, 45);
+        moveCursorToTarget('#mock-zip-extract-target', false, 42, 45);
         setTimeout(() => {
-          setCursorPos(42, 45, true);
+          moveCursorToTarget('#mock-zip-extract-target', true, 42, 45);
           if (ctxMenu) ctxMenu.classList.add('is-visible');
           setTimeout(() => {
-            setCursorPos(55, 52);
+            moveCursorToTarget('#mock-extract-row', false, 55, 52);
             setTimeout(() => {
-              setCursorPos(55, 52, true);
+              moveCursorToTarget('#mock-extract-row', true, 55, 52);
               if (ctxMenu) ctxMenu.classList.remove('is-visible');
               if (extractedFolder) extractedFolder.classList.add('is-visible');
             }, 600);
@@ -590,9 +608,9 @@
         if (sw) sw.classList.remove('is-on');
         setCursorPos(25, 65);
         setTimeout(() => {
-          setCursorPos(86, 18);
+          moveCursorToTarget('#mock-devmode-switch', false, 86, 18);
           setTimeout(() => {
-            setCursorPos(86, 18, true);
+            moveCursorToTarget('#mock-devmode-switch', true, 86, 18);
             if (sw) sw.classList.add('is-on');
           }, 700);
         }, 500);
@@ -601,9 +619,9 @@
         if (extCard) extCard.classList.remove('is-visible');
         setCursorPos(75, 65);
         setTimeout(() => {
-          setCursorPos(18, 30);
+          moveCursorToTarget('#mock-load-unpacked-btn', false, 18, 30);
           setTimeout(() => {
-            setCursorPos(18, 30, true);
+            moveCursorToTarget('#mock-load-unpacked-btn', true, 18, 30);
             setTimeout(() => {
               if (extCard) extCard.classList.add('is-visible');
             }, 300);

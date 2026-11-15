@@ -2,11 +2,11 @@
  * LawGlitch — Custom Integrations Interactive Directory
  * Features:
  * - Dynamic 3x3 Instagram Explore style grid (desktop & mobile)
- * - Autoplaying/preview video tiles with visible titles underneath
- * - Robust YouTube and Instagram embedding & fallback thumbnail detection
- * - Real-time search
+ * - Autoplaying muted video previews continuously looping without sound (just like Instagram Explore)
+ * - Robust YouTube and Instagram embedding
+ * - Real-time keyword search
  * - Modal popup with looping video player, sound toggle, Get-Integration button & scrollable description
- * - Background scroll locking & custom sleek dark scrollbar (no white bar)
+ * - Fully mobile-optimized touch scrolling & responsive layout
  * - Cache-busted instant JSON loading
  */
 
@@ -93,68 +93,74 @@
       const isImg = isImageUrl(item.video_url);
 
       let mediaHtml = '';
-      const thumbnailSrc = item.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null);
+      const fallbackThumb = item.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '');
 
       if (ytId) {
+        // Autoplaying muted looping preview just like Instagram Explore
         mediaHtml = `
-          <div class="explore-media-wrap yt-preview-wrap">
-            <img src="${thumbnailSrc}" alt="${item.title}" class="explore-preview-img" loading="lazy">
-            <div class="explore-video-overlay-play" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          <div class="explore-media-wrap yt-wrap" style="background-image:url('${fallbackThumb}'); background-size:cover; background-position:center;">
+            <iframe
+              src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytId}&playsinline=1&enablejsapi=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1"
+              title="${item.title}"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              tabindex="-1"
+              aria-hidden="true"
+              class="explore-grid-video">
+            </iframe>
+            <div class="explore-media-overlay" aria-hidden="true"></div>
+            <div class="explore-corner-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
-            </div>
-            <div class="explore-video-badge" aria-hidden="true">
-              <span>YouTube</span>
             </div>
           </div>
         `;
       } else if (igCode) {
         mediaHtml = `
-          <div class="explore-media-wrap ig-preview-wrap">
-            ${thumbnailSrc ? `<img src="${thumbnailSrc}" alt="${item.title}" class="explore-preview-img" loading="lazy">` : `
-              <div class="ig-fallback-box">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                <span>Instagram Reel</span>
-              </div>
-            `}
-            <div class="explore-video-badge" aria-hidden="true">
-              <span>Instagram</span>
+          <div class="explore-media-wrap ig-wrap">
+            <iframe
+              src="https://www.instagram.com/reel/${igCode}/embed/"
+              title="${item.title}"
+              frameborder="0"
+              tabindex="-1"
+              class="explore-grid-video">
+            </iframe>
+            <div class="explore-media-overlay" aria-hidden="true"></div>
+            <div class="explore-corner-badge" aria-hidden="true">
+              <span>Reel</span>
             </div>
           </div>
         `;
       } else if (isImg) {
         mediaHtml = `
           <div class="explore-media-wrap img-wrap">
-            <img src="${item.video_url}" alt="${item.title}" class="explore-preview-img" loading="lazy">
+            <img src="${item.video_url}" alt="${item.title}" class="explore-grid-video" loading="lazy">
+            <div class="explore-media-overlay" aria-hidden="true"></div>
           </div>
         `;
       } else {
-        // Direct video (mp4, webm, etc.)
-        const posterAttr = thumbnailSrc ? `poster="${thumbnailSrc}"` : '';
+        // Direct HTML5 video: Autoplaying muted in loop
+        const posterAttr = fallbackThumb ? `poster="${fallbackThumb}"` : '';
         mediaHtml = `
           <div class="explore-media-wrap video-wrap">
             <video
-              src="${item.video_url}#t=0.001"
+              src="${item.video_url}"
               ${posterAttr}
               autoplay
               muted
               loop
               playsinline
+              webkit-playsinline
               preload="auto"
-              aria-hidden="true">
+              aria-hidden="true"
+              class="explore-grid-video">
             </video>
-            <div class="explore-video-overlay-play" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            <div class="explore-media-overlay" aria-hidden="true"></div>
+            <div class="explore-corner-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
-            </div>
-            <div class="explore-video-badge" aria-hidden="true">
-              <span>Video</span>
             </div>
           </div>
         `;
@@ -190,12 +196,12 @@
       });
     });
 
-    // Ensure all grid videos are playing muted
+    // Ensure all grid HTML5 videos play muted
     gridEl.querySelectorAll('video').forEach(v => {
       v.muted = true;
-      const playPromise = v.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {});
+      const p = v.play();
+      if (p !== undefined) {
+        p.catch(() => {});
       }
     });
   }
@@ -253,7 +259,7 @@
 
     modalEl.innerHTML = `
       <div class="modal-dialog modal-dialog-integration" role="document">
-        <!-- Close Button -->
+        <!-- Close Button (Large touch target) -->
         <button type="button" class="modal-close-btn" id="integration-modal-close" aria-label="Close dialog">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -303,7 +309,7 @@
             </a>
           </div>
 
-          <!-- Full Description Scrollable (Custom dark scrollbar, no white bar) -->
+          <!-- Full Description Scrollable (Custom dark scrollbar, no white bar, touch optimized) -->
           <div class="integration-modal-desc-scroll-wrap" id="modal-desc-scroll-wrap">
             <h5 class="desc-heading">Overview &amp; Capabilities</h5>
             <p id="modal-integration-desc" class="integration-modal-desc-text"></p>
@@ -314,18 +320,16 @@
 
     document.body.appendChild(modalEl);
 
-    // Prevent background scrolling when focused on modal
+    // Prevent background wheel scrolling on PC, while allowing normal mobile touch gestures
     modalEl.addEventListener('wheel', function (e) {
       const scrollWrap = modalEl.querySelector('#modal-desc-scroll-wrap');
       if (scrollWrap && scrollWrap.contains(e.target)) {
-        // Scrolling inside description box: allow scroll inside, but prevent bubble to body
         const isAtTop = scrollWrap.scrollTop <= 0 && e.deltaY < 0;
         const isAtBottom = (scrollWrap.scrollHeight - scrollWrap.scrollTop <= scrollWrap.clientHeight + 2) && e.deltaY > 0;
         if (isAtTop || isAtBottom) {
           e.preventDefault();
         }
       } else {
-        // Anywhere outside description box: prevent scrolling entirely
         e.preventDefault();
       }
     }, { passive: false });
@@ -349,7 +353,6 @@
     if (!item) return;
     const modal = createModal();
 
-    // Populate Title & Description & Get-Integration URL
     modal.querySelector('#modal-integration-title').textContent = item.title;
     modal.querySelector('#modal-integration-desc').textContent = item.description;
 
@@ -357,11 +360,9 @@
     getBtn.href = item.get_integration_url || '#';
     getBtn.setAttribute('aria-label', `Get ${item.title} integration`);
 
-    // Reset description scroll position to top
     const descWrap = modal.querySelector('#modal-desc-scroll-wrap');
     if (descWrap) descWrap.scrollTop = 0;
 
-    // Mount video / embed
     const container = modal.querySelector('#modal-video-container');
     const controlsWrap = modal.querySelector('#modal-video-controls');
     const playBtn = modal.querySelector('#modal-video-toggle-play');
@@ -379,24 +380,22 @@
     currentModalVideo = null;
     isSoundEnabled = false;
 
-    // Reset icon states
     pauseIcon.style.display = 'block';
     playIcon.style.display = 'none';
     mutedIcon.style.display = 'block';
     unmutedIcon.style.display = 'none';
 
     if (ytId) {
-      // YouTube embed with autoplay and controls
       controlsWrap.style.display = 'none';
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${ytId}&playsinline=1`;
+      // Playsinline & mobile-unrestricted configuration
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${ytId}&playsinline=1&enablejsapi=1`;
       iframe.title = item.title;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       iframe.className = 'modal-full-video';
       container.appendChild(iframe);
     } else if (igCode) {
-      // Instagram reel/post embed
       controlsWrap.style.display = 'none';
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.instagram.com/reel/${igCode}/embed/`;
@@ -413,7 +412,6 @@
       img.className = 'modal-full-video';
       container.appendChild(img);
     } else {
-      // Native direct video
       controlsWrap.style.display = 'flex';
       const video = document.createElement('video');
       video.src = item.video_url;
@@ -422,6 +420,7 @@
       video.loop = true;
       video.muted = true;
       video.playsInline = true;
+      video.setAttribute('webkit-playsinline', 'true');
       video.className = 'modal-full-video';
       container.appendChild(video);
       currentModalVideo = video;
@@ -431,7 +430,6 @@
         p.catch(() => {});
       }
 
-      // Play/Pause toggle
       playBtn.onclick = function () {
         if (!currentModalVideo) return;
         if (currentModalVideo.paused) {
@@ -445,7 +443,6 @@
         }
       };
 
-      // Sound toggle
       soundBtn.onclick = function () {
         if (!currentModalVideo) return;
         isSoundEnabled = !isSoundEnabled;
