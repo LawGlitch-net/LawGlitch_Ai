@@ -1,6 +1,5 @@
 /*
   X-Content-Type-Options: nosniff
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://pxwbumtpnzbbqzqhnsow.supabase.co wss://pxwbumtpnzbbqzqhnsow.supabase.co https://alfie.lawglitch.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
   Referrer-Policy: strict-origin-when-cross-origin
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://player.vimeo.com; connect-src 'self' https://pxwbumtpnzbbqzqhnsow.supabase.co wss://pxwbumtpnzbbqzqhnsow.supabase.co https://alfie.lawglitch.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
 
