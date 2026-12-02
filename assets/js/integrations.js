@@ -390,6 +390,8 @@
       const iframe = document.createElement('iframe');
       // Playsinline & mobile-unrestricted configuration
       iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&controls=1&loop=1&playlist=${ytId}&playsinline=1&enablejsapi=1`;
+      // Playsinline & mobile-unrestricted configuration without player controls
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&controls=0&loop=1&playlist=${ytId}&playsinline=1&enablejsapi=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`;
       iframe.title = item.title;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
