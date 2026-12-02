@@ -4543,6 +4543,11 @@ body.modal-open, html.modal-open {
   height: 100%;
   display: block;
   border: none;
+  pointer-events: none;
+}
+
+.modal-video-mount iframe {
+  pointer-events: none;
 }
 
 @media (max-width: 768px) {
