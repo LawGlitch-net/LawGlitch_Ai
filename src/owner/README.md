@@ -1,0 +1,4 @@
+# Owner-supplied components
+The original uploaded JavaScript and HTML are retained here unmodified. The website does not load `contact.js` or `supabase-config.js`: this is a frontend-only build and does not send contact submissions. `ContactFormSlot` retains the fields and consent content with a clearly inactive submission state. Connect the original form only after reviewing the final privacy notice and your service configuration.
+
+`public/owner/instruction-anim.js` is the supplied Alfie animation with presentation-only image/cursor adjustments. It runs in an isolated iframe to keep its document-level selectors, timers and version modal separate from the React website. The original animation is retained in this directory. The missing image/CSS files were not supplied; the wrapper applies the Brass Aurora theme and uses a neutral browser symbol in place of the missing original images.

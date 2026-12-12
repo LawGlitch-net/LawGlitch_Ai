@@ -1,0 +1,3 @@
+export function AuroraBackground({ paused }: { paused: boolean }) {
+  return <div className={`aurora ${paused ? 'paused' : ''}`} aria-hidden="true"><div className="aurora-field" /><div className="aurora-haze" /><div className="aurora-core" /><div className="aurora-grid" /><div className="grid-ray" /><div className="grid-ray second" /><div className="aurora-lines" /><svg className="grain" width="100%" height="100%"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="3" stitchTiles="stitch" /></filter><rect width="100%" height="100%" filter="url(#grain-filter)" /></svg></div>;
+}
