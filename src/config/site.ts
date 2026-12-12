@@ -14,14 +14,14 @@ export const site = {
   locales: ['en-IN', 'en-US', 'x-default'],
 };
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;
-export const saulPromptUrl = (prompt: string) => `${site.saulUrl}/?q=${encodeURIComponent(prompt)}`;
+export const saulPromptUrl = (_prompt?: string) => site.saulUrl;
 export const navigation = [
   { label: 'Products', to: '/products' }, { label: 'Saul', to: '/saul' },
-  { label: 'Alfie', to: '/products' }, { label: 'Integrations', to: '/integrations' },
+  { label: 'Alfie', to: '/products' }, { label: 'Plans', to: '/plans' }, { label: 'Integrations', to: '/integrations' },
   { label: 'Insights', to: '/insights' }, { label: 'Trust', to: '/trust' }, { label: 'Contact', to: '/contact' },
 ] as const;
 export const footerGroups = [
-  { title: 'Products', links: [{ label: 'Saul AI', to: '/saul' }, { label: 'Alfie', to: '/products' }, { label: 'Integrations', to: '/integrations' }, { label: 'Models', to: '/models' }] },
+  { title: 'Products', links: [{ label: 'Saul AI', to: '/saul' }, { label: 'Alfie', to: '/products' }, { label: 'Plans', to: '/plans' }, { label: 'Integrations', to: '/integrations' }, { label: 'Models', to: '/models' }] },
   { title: 'Resources', links: [{ label: 'Insights', to: '/insights' }, { label: 'Guides', to: '/guides' }, { label: 'Glossary', to: '/glossary' }, { label: 'Docs', to: '/docs' }] },
   { title: 'Company', links: [{ label: 'About', to: '/about' }, { label: 'Trust', to: '/trust' }, { label: 'Contact', to: '/contact' }] },
   { title: 'Legal', links: [{ label: 'Privacy', to: '/privacy' }, { label: 'Terms', to: '/terms' }] },

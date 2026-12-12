@@ -67,6 +67,22 @@ export function AuroraBackground({ paused = false }: { paused?: boolean }) {
         }}
       />
 
+      {/* Single 1px brass light pulse traveling along grid lines */}
+      <div
+        className="absolute left-0 top-[32%] h-px w-[120px]"
+        style={{
+          background: 'linear-gradient(90deg, transparent, rgba(212, 165, 90, 0.8), transparent)',
+          animation: 'grid-pulse-h 6s ease-in-out infinite',
+        }}
+      />
+      <div
+        className="hidden md:block absolute top-0 left-[62%] w-px h-[120px]"
+        style={{
+          background: 'linear-gradient(180deg, transparent, rgba(212, 165, 90, 0.7), transparent)',
+          animation: 'grid-pulse-v 8s ease-in-out 3s infinite',
+        }}
+      />
+
       {/* Single soft brass light source behind and slightly below composer */}
       <div
         ref={glowRef}

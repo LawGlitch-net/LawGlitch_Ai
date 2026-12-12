@@ -18,6 +18,7 @@ import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as ModelsRouteImport } from './routes/models'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as SaulRouteImport } from './routes/saul'
@@ -75,6 +76,11 @@ const IntegrationsRoute = IntegrationsRouteImport.update({
 const ModelsRoute = ModelsRouteImport.update({
   id: '/models',
   path: '/models',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/insights': typeof InsightsRouteWithChildren
   '/integrations': typeof IntegrationsRoute
   '/models': typeof ModelsRoute
+  '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/saul': typeof SaulRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesRoute
   '/integrations': typeof IntegrationsRoute
   '/models': typeof ModelsRoute
+  '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/saul': typeof SaulRoute
@@ -202,6 +210,7 @@ export interface FileRoutesById {
   '/insights': typeof InsightsRouteWithChildren
   '/integrations': typeof IntegrationsRoute
   '/models': typeof ModelsRoute
+  '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/saul': typeof SaulRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/integrations'
     | '/models'
+    | '/plans'
     | '/privacy'
     | '/products'
     | '/saul'
@@ -251,6 +261,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/integrations'
     | '/models'
+    | '/plans'
     | '/privacy'
     | '/products'
     | '/saul'
@@ -275,6 +286,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/integrations'
     | '/models'
+    | '/plans'
     | '/privacy'
     | '/products'
     | '/saul'
@@ -300,6 +312,7 @@ export interface RootRouteChildren {
   InsightsRoute: typeof InsightsRouteWithChildren
   IntegrationsRoute: typeof IntegrationsRoute
   ModelsRoute: typeof ModelsRoute
+  PlansRoute: typeof PlansRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
   SaulRoute: typeof SaulRoute
@@ -373,6 +386,13 @@ declare module '@tanstack/react-router' {
       path: '/models'
       fullPath: '/models'
       preLoaderRoute: typeof ModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -499,6 +519,7 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsRoute: InsightsRouteWithChildren,
   IntegrationsRoute: IntegrationsRoute,
   ModelsRoute: ModelsRoute,
+  PlansRoute: PlansRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
   SaulRoute: SaulRoute,
