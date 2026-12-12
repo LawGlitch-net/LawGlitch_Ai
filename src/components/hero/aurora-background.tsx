@@ -41,7 +41,7 @@ export function AuroraBackground({ paused = false }: { paused?: boolean }) {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a0907]"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#0a0907]"
       aria-hidden="true"
     >
       {/* Subtle vertical vignette */}
