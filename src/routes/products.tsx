@@ -48,7 +48,7 @@ function Products() {
         </div>
 
         {/* Alfie YouTube Demo */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+        <div className="mx-auto my-12 max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-lg">
           <div className="aspect-video w-full">
             <iframe
               className="h-full w-full"
@@ -151,7 +151,7 @@ function Products() {
           </div>
 
           {/* Saul YouTube Demo */}
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          <div className="mx-auto my-12 max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-lg">
             <div className="aspect-video w-full">
               <iframe
                 className="h-full w-full"
