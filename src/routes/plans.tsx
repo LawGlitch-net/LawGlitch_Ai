@@ -25,7 +25,6 @@ export const Route = createFileRoute('/plans')({
 
 function PlansPage() {
   const [config, setConfig] = useState<PlansConfig | null>(null);
-  const [customCredits, setCustomCredits] = useState('50');
 
   useEffect(() => {
     fetch('/plans-config.json')
@@ -38,12 +37,7 @@ function PlansPage() {
 
   const getPaymentHref = (key: 'starter' | 'practice' | 'chambers' | 'payg') => {
     const url = config?.plans?.[key]?.paymentFormUrl;
-    if (!url) return null;
-    if (key === 'payg' && customCredits) {
-      const sep = url.includes('?') ? '&' : '?';
-      return `${url}${sep}credits=${encodeURIComponent(customCredits)}`;
-    }
-    return url;
+    return url || null;
   };
 
   const tiers = [
@@ -167,32 +161,14 @@ function PlansPage() {
           <div>
             <h2 className="text-xl font-medium text-[var(--text)]">Pay As You Go</h2>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Top up your Saul Goodbot AI account with custom credits whenever you need them.
+              Top up your Saul Goodbot AI account with custom credits whenever you need them. You can enter your desired credit amount directly in the payment form.
             </p>
-            <div className="mt-5">
-              <label
-                htmlFor="custom-credits"
-                className="block text-xs uppercase tracking-wider text-[var(--muted)]"
-              >
-                Custom credit amount
-              </label>
-              <input
-                id="custom-credits"
-                type="number"
-                min={5}
-                step={5}
-                value={customCredits}
-                onChange={(e) => setCustomCredits(e.target.value)}
-                placeholder="Enter credit amount (e.g. 50)"
-                className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[#0a0907]/70 px-4 py-2.5 text-base text-[var(--text)] outline-none focus:border-[#d4a55a]"
-              />
-            </div>
           </div>
           <div className="mt-6">
             {getPaymentHref('payg') ? (
               <Button asChild variant="outline" className="w-full">
                 <a href={getPaymentHref('payg')!} target="_blank" rel="noreferrer">
-                  Purchase {customCredits || '0'} Credits <ArrowUpRight className="ml-1 h-4 w-4" />
+                  Top Up Credits <ArrowUpRight className="ml-1 h-4 w-4" />
                 </a>
               </Button>
             ) : (
