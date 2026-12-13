@@ -58,7 +58,15 @@ export function ContactFormSlot() {
           Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
           Prefer: 'return=minimal',
         },
-        body: JSON.stringify({ name, email, phone, company, role, use_case }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          company,
+          role,
+          use_case,
+          consented_at: new Date().toISOString(),
+        }),
       });
 
       if (!res.ok) {
