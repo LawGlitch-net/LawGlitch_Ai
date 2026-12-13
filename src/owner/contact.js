@@ -29,7 +29,7 @@
     errorEl.style.display = 'none';
 
     const anonKey = window.SUPABASE_PUBLISHABLE_KEY; if (!anonKey || anonKey === 'PASTE_YOUR_PUBLISHABLE_KEY_HERE') {
-      showError('Configuration error: Supabase publishable key is not set. Please contact us at lawglitch@outlook.com.');
+      showError('Configuration error: Supabase publishable key is not set. Please contact us at support@lawglitch.com.');
       return;
     }
 
@@ -86,12 +86,12 @@
         successEl.style.display = 'block';
       } else {
         const errData = await res.json().catch(() => ({}));
-        showError(errData.message || 'Something went wrong. Please try again or email us at lawglitch@outlook.com.');
+        showError(errData.message || 'Something went wrong. Please try again or email us at support@lawglitch.com.');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send Message';
       }
     } catch (err) {
-      showError('Network error. Please check your connection and try again, or email us at lawglitch@outlook.com.');
+      showError('Network error. Please check your connection and try again, or email us at support@lawglitch.com.');
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Message';
     }
@@ -103,3 +103,4 @@
     errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 })();
+

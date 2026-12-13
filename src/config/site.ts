@@ -3,7 +3,9 @@ export const site = {
   name: 'LawGlitch',
   description: 'Private legal AI for small law firms. Browser-side redaction, legal research with citations, and on-device browser automation.',
   saulUrl: 'https://saul.lawglitch.com',
-  email: 'lawglitch@outlook.com',
+  email: 'info@lawglitch.com',
+  contactEmail: 'contact@lawglitch.com',
+  supportEmail: 'support@lawglitch.com',
   socials: [] as { label: string; url: string }[],
   alfie: {
     downloadUrl: 'https://github.com/LawGlitch-net/Alfie-download/releases/download/v1.0.1/alfie-chromium-v1.0.1.zip',

@@ -41,8 +41,8 @@
       licensing: {
         personal: 'Free for non-commercial personal use',
         trial: '14-day evaluation trial for commercial environments',
-        commercialEmail: 'lawglitch@outlook.com',
-        mailtoUrl: 'mailto:lawglitch@outlook.com?subject=Commercial%20Licensing%20Inquiry%20%E2%80%94%20Alfie&body=Hello%2C%0A%0AI%20am%20interested%20in%20obtaining%20a%20commercial%20licence%20for%20Alfie.%0A%0APlease%20share%20the%20applicable%20licensing%20terms%2C%20pricing%2C%20and%20requirements.%0A%0AThank%20you.'
+        commercialEmail: 'contact@lawglitch.com',
+        mailtoUrl: 'mailto:contact@lawglitch.com?subject=Commercial%20Licensing%20Inquiry%20%E2%80%94%20Alfie&body=Hello%2C%0A%0AI%20am%20interested%20in%20obtaining%20a%20commercial%20licence%20for%20Alfie.%0A%0APlease%20share%20the%20applicable%20licensing%20terms%2C%20pricing%2C%20and%20requirements.%0A%0AThank%20you.'
       },
       agentStatus: 'Native AI agents for this product are coming soon. Stay tuned.'
     }
@@ -84,3 +84,4 @@
   };
 
 })(typeof window !== 'undefined' ? window : this);
+
