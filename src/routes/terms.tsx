@@ -123,8 +123,9 @@ function TermsPage() {
           </p>
           <ul>
             <li>
-              <strong>Static Marketing Website (lawglitch.com):</strong> Informational only; does not require
-              user accounts or store personal browsing profiles.
+              <strong>Public Web Portal (lawglitch.com):</strong> Provides product documentation,
+              legal research resources, and service information without requiring user accounts or
+              maintaining personal browsing profiles.
             </li>
             <li>
               <strong>Alfie Browser Extension:</strong> Executes locally inside your Chromium-based browser
