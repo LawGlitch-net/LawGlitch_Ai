@@ -21,12 +21,12 @@ $token = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)
 if ([string]::IsNullOrWhiteSpace($token)) {
     throw "GitHub token cannot be empty."
 }
-
-$authUrl = "https://x-access-token:$token@github.com/LawGlitch-net/LawGlitch_Ai.git"
+$token = $token.Trim()
+$basicAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$token"))
 
 try {
     Write-Host "2. Pushing full source code to 'source' branch..." -ForegroundColor Cyan
-    git push $authUrl HEAD:refs/heads/source --force
+    git -c "http.extraheader=AUTHORIZATION: basic $basicAuth" push $repoUrl HEAD:refs/heads/source --force
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to push source branch."
     }
@@ -42,7 +42,7 @@ try {
         git checkout -b main | Out-Null
         git add -A | Out-Null
         git commit -m "deploy: static dist build" | Out-Null
-        git push $authUrl main --force
+        git -c "http.extraheader=AUTHORIZATION: basic $basicAuth" push $repoUrl main --force
         if ($LASTEXITCODE -ne 0) {
             throw "Failed to push static dist to main branch."
         }
@@ -56,5 +56,5 @@ try {
 }
 finally {
     $token = $null
-    $authUrl = $null
+    $basicAuth = $null
 }
