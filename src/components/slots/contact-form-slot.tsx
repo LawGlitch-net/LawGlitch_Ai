@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import contactMarkup from '@/owner/contact-form-markup.html?raw';
 
@@ -13,6 +13,13 @@ export function ContactFormSlot() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (success) {
+      successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [success]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -91,7 +98,11 @@ export function ContactFormSlot() {
 
   if (success) {
     return (
-      <div className="glass-panel owner-contact p-8 text-center" data-owner-slot="contact-form">
+      <div
+        ref={successRef}
+        className="glass-panel owner-contact p-8 text-center"
+        data-owner-slot="contact-form"
+      >
         <h3 className="text-xl font-medium text-[var(--text)]">Message received</h3>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Thank you for reaching out. We will get back to you shortly, or you can email us at{' '}
