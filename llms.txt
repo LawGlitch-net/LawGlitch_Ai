@@ -1,0 +1,21 @@
+# LawGlitch
+
+> Private legal AI for small law firms. Browser-side redaction, legal research with citations, and on-device browser automation.
+
+## Products
+- [Saul](https://saul.lawglitch.com): Browser-side redaction and cited legal research.
+- [Alfie](https://lawglitch.com/products): On-device Chromium browser automation. Free for non-commercial personal use; 14-day commercial evaluation.
+- [Custom integrations](https://lawglitch.com/integrations): Business workflow automations.
+
+## Resources
+- [Anticipatory bail under BNSS: a practical guide](https://lawglitch.com/insights/anticipatory-bail-bnss): Understand anticipatory bail under BNSS, Section 482, and practical research considerations. A cited starting point for small firms handling Indian criminal.
+- [Redaction before AI: a practical privacy checklist](https://lawglitch.com/insights/redaction-before-ai): Use redaction before AI to protect sensitive legal files. Learn what to remove, how to preserve context, and why every research answer still needs human review.
+- [Private legal AI: a practical guide for small firms](https://lawglitch.com/guides/private-legal-ai): Evaluate private legal AI for small firms: browser-side redaction, citation verification, local processing, and a careful human-reviewed legal research.
+- [Anticipatory bail](https://lawglitch.com/glossary/anticipatory-bail): Understand anticipatory bail as pre-arrest protection, its statutory starting point under BNSS, and why a lawyer must check facts and applicable authorities.
+- [BNSS Section 482](https://lawglitch.com/glossary/bnss-section-482): Learn what BNSS Section 482 addresses: a direction for bail to a person apprehending arrest, with statutory qualifications and jurisdiction-specific case.
+- [Data redaction](https://lawglitch.com/glossary/data-redaction): Understand data redaction in legal AI: removing or replacing sensitive details before sharing information, while retaining the context a research task requires.
+
+## Contact
+- [Contact LawGlitch](https://lawglitch.com/contact)
+
+Educational content is not legal advice. Review current statutes and primary sources.

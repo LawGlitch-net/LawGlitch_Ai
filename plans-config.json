@@ -1,0 +1,24 @@
+{
+  "_comment": "Replace the paymentFormUrl values below with your payment form links (similar to latest.json for Alfie).",
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "price": "$20",
+      "paymentFormUrl": ""
+    },
+    "practice": {
+      "name": "Practice",
+      "price": "$99",
+      "paymentFormUrl": ""
+    },
+    "chambers": {
+      "name": "Chambers",
+      "price": "$199",
+      "paymentFormUrl": ""
+    },
+    "payg": {
+      "name": "Pay As You Go",
+      "paymentFormUrl": ""
+    }
+  }
+}
