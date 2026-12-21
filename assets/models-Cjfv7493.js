@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cltr0gcK.js";import{t}from"./simple-page-Bs8d9IA7.js";var n=e();function r(){return(0,n.jsx)(t,{name:`models`})}export{r as component};

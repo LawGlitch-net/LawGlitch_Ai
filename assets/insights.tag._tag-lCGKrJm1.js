@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cltr0gcK.js";import{r as t,t as n}from"./index-C2Ie9HR9.js";var r=e();function i(){let e=n.useParams();return(0,r.jsx)(t,{search:{tag:e.tag}})}export{i as component};
