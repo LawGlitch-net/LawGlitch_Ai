@@ -1,0 +1,251 @@
+{
+  "eyebrow": "Legal · Terms & Privacy",
+  "title": "Terms of Use & Privacy Policy",
+  "lead": "Terms of Use | Version 2026-12-18 · Applies globally across all jurisdictions to lawglitch.com, Saul AI (saul.lawglitch.com), Alfie, and LawGlitch AI models.",
+  "sections": [
+    {
+      "id": "operator-contact",
+      "heading": "1. Operator & Contact Information",
+      "paragraphs": [
+        "This website (lawglitch.com), Saul AI (saul.lawglitch.com), the Alfie browser extension, and our published AI models are operated by LawGlitch."
+      ],
+      "bullets": [
+        { "label": "General Inquiries", "text": "info@lawglitch.com" },
+        { "label": "Commercial Licensing & Sales", "text": "contact@lawglitch.com or via our Contact page (/contact)" },
+        { "label": "Support, Privacy & Accessibility", "text": "support@lawglitch.com" }
+      ]
+    },
+    {
+      "id": "saul-ai-terms",
+      "heading": "2. Saul AI — Special Terms of Use (Version 2026-11-25)",
+      "paragraphs": [
+        "By accessing or using LawGlitch and Saul AI (saul.lawglitch.com), you acknowledge and agree to the following binding terms:"
+      ],
+      "bullets": [
+        {
+          "label": "Account Authorization",
+          "text": "By using LawGlitch and Saul AI, you authorize Saul AI to create, configure, and maintain an account profile and gateway credential on your behalf, and to associate your usage, credits, and subscription entitlements with your designated account email."
+        },
+        {
+          "label": "Professional Responsibility",
+          "text": "AI-generated content is provided solely to assist with legal research, drafting, and workflow preparation, and must be independently verified against primary legal authorities. It does not constitute legal advice, does not create an attorney-client or fiduciary relationship, and is not a substitute for advice from a qualified, licensed lawyer in the relevant jurisdiction. You remain solely responsible for the accuracy, legality, and completeness of all information you submit and for obtaining professional review of all AI-generated outputs."
+        },
+        {
+          "label": "Data Processing",
+          "text": "Authentication and account data are processed by a trusted third-party database platform. Prompts are transmitted only to your selected AI provider, which may process them in accordance with its own terms and privacy policies. Models hosted by LawGlitch and Saul AI are subject to the terms published on our website."
+        },
+        {
+          "label": "Confidential Information",
+          "text": "Do not submit privileged, attorney-client confidential, or statutorily protected information unless you are legally authorized to do so, have applied the browser-side redaction tool, and have independently reviewed the redacted output prior to submission."
+        },
+        {
+          "label": "Choice of Provider",
+          "text": "You may stop using hosted providers and switch to a custom or local provider at any time."
+        }
+      ]
+    },
+    {
+      "id": "alfie-licensing",
+      "heading": "3. Alfie Licensing & Commercial Revenue Threshold",
+      "paragraphs": [
+        "Alfie is free to use for individuals, solo practitioners, non-profits, and organizations whose gross annual revenue is $100,000 USD or less (or equivalent local currency).",
+        "Commercial Restriction: Alfie is not free for companies or commercial entities with annual revenue exceeding $100,000 USD. Such organizations must obtain a valid commercial license prior to production or commercial deployment by contacting contact@lawglitch.com."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "ai-model-licensing",
+      "heading": "4. AI Model Licensing",
+      "paragraphs": [
+        "Our open-weight and hosted AI models (including models published on Hugging Face at https://huggingface.co/LawGlitch/Saul-Goodbot) possess specific licensing terms as stated in their respective model listings. You must review and comply with the applicable license in each model's listing before downloading, modifying, redistributing, or using any model."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "scope-separation",
+      "heading": "5. Scope & Separation of Systems",
+      "paragraphs": [
+        "LawGlitch maintains strict architectural separation across its services:"
+      ],
+      "bullets": [
+        {
+          "label": "Public Web Portal (lawglitch.com)",
+          "text": "Provides product documentation, legal research resources, and service information without requiring user accounts or maintaining personal browsing profiles."
+        },
+        {
+          "label": "Alfie Browser Extension",
+          "text": "Executes locally inside your Chromium-based browser without telemetry or remote session scraping."
+        },
+        {
+          "label": "Saul AI (saul.lawglitch.com)",
+          "text": "Private legal research workspace with browser-side redaction before any query is transmitted."
+        }
+      ]
+    },
+    {
+      "id": "lawful-bases",
+      "heading": "6. Lawful Bases (GDPR, UK GDPR, India DPDP Act & Global Privacy)",
+      "paragraphs": [
+        "We process personal data only where a valid lawful basis applies under applicable law, including the EU/UK GDPR, India's Digital Personal Data Protection (DPDP) Act, and equivalent international frameworks:"
+      ],
+      "bullets": [
+        { "label": "Consent", "text": "When you submit a contact inquiry or register for a service." },
+        { "label": "Contractual Necessity", "text": "To deliver requested licenses, credits, or support." },
+        { "label": "Legitimate Interests", "text": "To maintain security, prevent abuse, and ensure availability." }
+      ]
+    },
+    {
+      "id": "cookies",
+      "heading": "7. Cookies & Zero Trackers",
+      "paragraphs": [
+        "lawglitch.com does not use advertising cookies, third-party behavioral trackers, or cross-site fingerprinting. Essential technical storage is used only where strictly necessary."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "hosting-security",
+      "heading": "8. Hosting, International Transfers & Security",
+      "paragraphs": [
+        "This site is served via Cloudflare Pages. Standard edge network logs may be processed transiently for DDoS protection and delivery. We enforce HTTPS/TLS, strict Content Security Policy headers, and minimal third-party dependencies."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "retention-rights",
+      "heading": "9. Retention, Deletion & User Rights",
+      "paragraphs": [
+        "Contact form submissions are retained only as long as necessary to resolve your inquiry or maintain business records. You may exercise your rights of access, correction, or erasure at any time by emailing support@lawglitch.com."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "paid-plans",
+      "heading": "10. Paid Plans, Credits & Provisioning",
+      "paragraphs": [
+        "Paid plans and pay-as-you-go credits for Saul AI are billed through our configured payment forms. Credit provisioning typically completes within 10 minutes to 3 hours of confirmed payment."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "refund-policy",
+      "heading": "11. Refund Policy",
+      "paragraphs": [
+        "To initiate a refund request, email support@lawglitch.com with your transaction reference and account email."
+      ],
+      "bullets": [
+        {
+          "label": "Account Email Responsibility",
+          "text": "You are solely responsible for entering the exact email address displayed on your Saul AI profile when purchasing or topping up credits. Any wrongful purchase resulting from an incorrect email address that tops up credits for another user's account is not the responsibility of LawGlitch, and a refund may not be granted."
+        },
+        {
+          "label": "7-Day Refund Window",
+          "text": "If you wish to request a refund after a valid purchase on your own account—without user error on your part—within 7 calendar days of the purchase date, you will be eligible for a refund."
+        },
+        {
+          "label": "Processing Timeline",
+          "text": "Approved refunds are processed within 3 to 7 business days (purchase days) back to your original payment method, subject to payment gateway timelines."
+        },
+        {
+          "label": "Deductions for Payment Processing & Consumed Credits",
+          "text": "LawGlitch retains the right to deduct any charges incurred by us for processing payments (including payment gateway and transaction fees), as well as any AI credits consumed during the period prior to the refund request, in accordance with the pricing of the plan you purchased as published at lawglitch.com/plans."
+        }
+      ]
+    },
+    {
+      "id": "cancellation-policy",
+      "heading": "12. Cancellation Policy",
+      "paragraphs": [
+        "To request a cancellation, email support@lawglitch.com with your transaction reference, account email, and reason for cancellation."
+      ],
+      "bullets": [
+        {
+          "label": "2-Day Cancellation Window",
+          "text": "You may cancel your purchase within 2 calendar days of your purchase date."
+        },
+        {
+          "label": "Deductions for Payment Processing & Consumed Credits",
+          "text": "Upon cancellation, LawGlitch retains the right to deduct any charges incurred by us for processing payments (such as payment gateway, card, or platform transaction fees) and the value of any AI credits consumed by you prior to the cancellation request, calculated per the plan purchased at lawglitch.com/plans."
+        },
+        {
+          "label": "Settlement of Balance",
+          "text": "Any remaining balance after applicable deductions will be refunded to your original payment method within 3 to 7 business days, subject to payment gateway timelines."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "heading": "13. Acceptable Use & Prohibited Conduct",
+      "paragraphs": [
+        "You agree not to misuse LawGlitch services, attempt unauthorized access, reverse-engineer or scrape non-public endpoints, bypass rate limits or security controls, or use our tools for unlawful, fraudulent, or abusive purposes."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "intellectual-property",
+      "heading": "14. Intellectual Property Rights",
+      "paragraphs": [
+        "All trademarks, logos, software, user interfaces, documentation, and proprietary content on lawglitch.com, saul.lawglitch.com, and Alfie remain the exclusive property of LawGlitch or its licensors, except where expressly licensed under open-source or open-weight model licenses."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "limitation-of-liability",
+      "heading": "15. Disclaimers & Limitation of Liability",
+      "paragraphs": [
+        "Services are provided \"as is\" and \"as available\" without warranties of any kind, express or implied, to the fullest extent permitted by applicable law. To the maximum extent permitted by law, LawGlitch shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits, data, or goodwill arising out of your use of the services. Our aggregate liability for any claim shall not exceed the amount paid by you to LawGlitch in the twelve (12) months preceding the event giving rise to the claim."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "indemnification",
+      "heading": "16. Indemnification",
+      "paragraphs": [
+        "You agree to indemnify and hold harmless LawGlitch, its founders, affiliates, and personnel from any claims, damages, liabilities, and expenses (including reasonable legal fees) arising out of your violation of these Terms, your misuse of the services, or your infringement of any third-party rights."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "termination-force-majeure",
+      "heading": "17. Termination & Force Majeure",
+      "paragraphs": [
+        "We may suspend or terminate your access to the services if you breach these Terms or if required by law. Neither party shall be liable for any failure or delay in performance due to causes beyond its reasonable control, including natural disasters, acts of government, internet or cloud provider outages, or cyberattacks."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "dispute-resolution",
+      "heading": "18. Dispute Resolution: Mediation, Arbitration, Settlement & Jurisdiction",
+      "paragraphs": [],
+      "bullets": [
+        {
+          "label": "Amicable Settlement & Mediation",
+          "text": "In the event of any dispute, controversy, or claim arising out of or relating to these Terms or LawGlitch services, the parties shall first attempt in good faith to resolve the matter amicably through written notice and negotiation. If unresolved within 30 days, either party may refer the dispute to mediation in Kolkata, West Bengal, India."
+        },
+        {
+          "label": "Arbitration",
+          "text": "If the dispute is not resolved through mediation within 30 days of its commencement, it shall be referred to and finally resolved by arbitration in accordance with the Arbitration and Conciliation Act, 1996 (as amended). The arbitration shall be conducted by a sole arbitrator mutually appointed by the parties, and the seat and venue of arbitration shall be Kolkata, West Bengal, India. The language of arbitration shall be English."
+        },
+        {
+          "label": "Governing Law & Exclusive Legal Zone",
+          "text": "These Terms are governed by and construed in accordance with the laws of India. Subject to the arbitration clause above, the competent courts in Kolkata, West Bengal, India shall have exclusive jurisdiction over all matters, suits, or proceedings arising out of these Terms, without prejudice to mandatory consumer or data protection rights applicable in your jurisdiction."
+        }
+      ]
+    },
+    {
+      "id": "general-provisions",
+      "heading": "19. General Provisions",
+      "paragraphs": [
+        "If any provision of these Terms is held invalid or unenforceable, the remaining provisions shall continue in full force and effect. Failure to enforce any right shall not constitute a waiver. These Terms constitute the entire agreement between you and LawGlitch regarding the services. We may update these Terms from time to time by posting the revised version on this page."
+      ],
+      "bullets": []
+    },
+    {
+      "id": "accessibility",
+      "heading": "20. Accessibility Statement",
+      "paragraphs": [
+        "We are committed to keeping LawGlitch accessible across keyboard navigation, screen readers, and mobile devices. Report any accessibility barrier to support@lawglitch.com."
+      ],
+      "bullets": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cltr0gcK.js";import{t}from"./simple-page-KJKE9bPr.js";var n=e();function r(){return(0,n.jsx)(t,{name:`about`})}export{r as component};

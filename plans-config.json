@@ -1,0 +1,43 @@
+{
+  "_comment": "Legacy PayPal NCP links have been replaced by built-in checkout on /plans powered by the saul-payment Supabase Edge Function.",
+  "checkoutEndpoint": "https://pxwbumtpnzbbqzqhnsow.supabase.co/functions/v1/saul-payment",
+  "deprecated": true,
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "dailyCredits": 3000000,
+      "durations": [
+        { "days": 30, "priceUsd": 20 },
+        { "days": 90, "priceUsd": 55 },
+        { "days": 180, "priceUsd": 110 },
+        { "days": 365, "priceUsd": 220 }
+      ]
+    },
+    "practice": {
+      "name": "Practice",
+      "dailyCredits": 15000000,
+      "durations": [
+        { "days": 30, "priceUsd": 99 },
+        { "days": 90, "priceUsd": 290 },
+        { "days": 180, "priceUsd": 580 },
+        { "days": 365, "priceUsd": 1165 }
+      ]
+    },
+    "chambers": {
+      "name": "Chambers",
+      "dailyCredits": 36000000,
+      "durations": [
+        { "days": 30, "priceUsd": 199 },
+        { "days": 90, "priceUsd": 590 },
+        { "days": 180, "priceUsd": 1180 },
+        { "days": 365, "priceUsd": 2365 }
+      ]
+    },
+    "payg": {
+      "name": "Pay As You Go",
+      "unitPriceUsd": 5,
+      "creditsPerUnit": 9000000,
+      "maxUnits": 100
+    }
+  }
+}
